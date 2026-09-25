@@ -1,0 +1,78 @@
+/* =========================================================
+   مستقر اليتيم
+   Logos
+   Program Logo
+   ========================================================= */
+
+
+/* =========================================================
+   PROGRAM LOGO
+   ========================================================= */
+
+.program-logo {
+  width: 68px;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  background: #f5faf7;
+
+  border: 1px solid #e1ece7;
+  border-radius: 15px;
+
+  overflow: hidden;
+}
+
+.program-logo img {
+  width: 100%;
+  height: 100%;
+
+  padding: 8px;
+
+  object-fit: contain;
+  display: block;
+
+  transition: transform 0.25s ease;
+}
+
+.program-logo img:hover {
+  transform: scale(1.06);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .program-logo {
+    width: 60px;
+    height: 60px;
+
+    border-radius: 13px;
+  }
+
+  .program-logo img {
+    padding: 7px;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+  .program-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .program-logo img {
+    padding: 6px;
+  }
+}

@@ -1,0 +1,355 @@
+/* =========================================================
+   مستقر اليتيم
+   UsefulServices.css
+   Useful Services
+   Desktop + Tablet + Mobile
+   ========================================================= */
+
+
+/* =========================================================
+   USEFUL SERVICES
+   ========================================================= */
+
+.useful-services {
+  width: 100%;
+
+  margin: 50px 0;
+
+  padding: 42px 32px;
+
+  background: #f7faff;
+
+  border: 1px solid #e4edf7;
+
+  border-radius: 22px;
+
+  box-sizing: border-box;
+
+  direction: rtl;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.useful-services-header {
+  max-width: 720px;
+
+  margin: 0 auto 30px;
+
+  text-align: center;
+}
+
+.useful-services-label {
+  display: inline-block;
+
+  margin-bottom: 10px;
+
+  padding: 6px 14px;
+
+  border-radius: 30px;
+
+  background: #e8f2ff;
+
+  color: #0a66c2;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+.useful-services-header h2 {
+  margin: 0 0 10px;
+
+  color: #172b4d;
+
+  font-size: 28px;
+
+  font-weight: 800;
+
+  line-height: 1.5;
+}
+
+.useful-services-header p {
+  margin: 0;
+
+  color: #607086;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   GRID
+   ========================================================= */
+
+.useful-services-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* =========================================================
+   SERVICE CARD
+   ========================================================= */
+
+.useful-service-card {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 16px;
+
+  min-height: 150px;
+
+  padding: 22px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e9f2;
+
+  border-radius: 18px;
+
+  text-decoration: none;
+
+  color: inherit;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.useful-service-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #b8d4ef;
+
+  box-shadow:
+    0 12px 28px rgba(30, 80, 130, 0.1);
+}
+
+
+/* =========================================================
+   ICON
+   ========================================================= */
+
+.useful-service-icon {
+  width: 52px;
+  height: 52px;
+
+  flex: 0 0 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  background: #edf5fd;
+
+  font-size: 25px;
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.useful-service-content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.useful-service-content h3 {
+  margin: 2px 0 8px;
+
+  color: #172b4d;
+
+  font-size: 18px;
+
+  font-weight: 800;
+
+  line-height: 1.5;
+}
+
+.useful-service-content p {
+  margin: 0 0 14px;
+
+  color: #65758b;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   LINK
+   ========================================================= */
+
+.useful-service-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: #0a66c2;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.useful-service-link span {
+  display: inline-block;
+
+  transition: transform 0.2s ease;
+}
+
+.useful-service-card:hover .useful-service-link span {
+  transform: translateX(-4px);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .useful-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .useful-service-card {
+    min-height: auto;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .useful-services {
+    margin: 35px 0;
+
+    padding: 30px 18px;
+
+    border-radius: 18px;
+  }
+
+  .useful-services-header {
+    margin-bottom: 24px;
+  }
+
+  .useful-services-header h2 {
+    font-size: 23px;
+  }
+
+  .useful-services-header p {
+    font-size: 14px;
+  }
+
+  .useful-service-card {
+    padding: 18px;
+
+    gap: 13px;
+
+    border-radius: 16px;
+  }
+
+  .useful-service-icon {
+    width: 46px;
+    height: 46px;
+
+    flex-basis: 46px;
+
+    border-radius: 13px;
+
+    font-size: 22px;
+  }
+
+  .useful-service-content h3 {
+    font-size: 16px;
+  }
+
+  .useful-service-content p {
+    font-size: 13px;
+  }
+
+  .useful-service-link {
+    font-size: 13px;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .useful-services {
+    margin: 28px 0;
+
+    padding: 25px 14px;
+
+    border-radius: 16px;
+  }
+
+  .useful-services-header h2 {
+    font-size: 21px;
+  }
+
+  .useful-services-header p {
+    font-size: 13px;
+  }
+
+  .useful-service-card {
+    padding: 16px;
+
+    gap: 11px;
+
+    border-radius: 15px;
+  }
+
+  .useful-service-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-basis: 42px;
+
+    border-radius: 12px;
+
+    font-size: 20px;
+  }
+
+  .useful-service-content h3 {
+    font-size: 15px;
+  }
+
+  .useful-service-content p {
+    font-size: 12px;
+
+    line-height: 1.65;
+  }
+
+  .useful-service-link {
+    font-size: 12px;
+  }
+}

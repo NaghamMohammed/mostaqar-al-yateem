@@ -1,17 +1,27 @@
 import heroImage from '../assets/hero.png'
+import { organizations } from '../data/organizations'
+import ScrollReveal from '../components/ScrollReveal'
+import '../styles/Home.css'
 
 function AidIcon() {
   return (
-    <svg viewBox="0 0 64 64" className="service-icon-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 64 64"
+      className="service-icon-svg"
+      aria-hidden="true"
+    >
       <circle cx="32" cy="32" r="30" />
+
       <path
         d="M20 31c-2-2.2-2-6 0-8.2 2.3-2.5 6.2-2.4 8.5.1L32 26.5l3.5-3.6c2.3-2.5 6.2-2.6 8.5-.1 2 2.2 2 6 0 8.2L32 43 20 31Z"
         className="icon-fill"
       />
+
       <path
         d="M17 39c4-4 8-6 11-6m19 6c-4-4-8-6-11-6"
         className="icon-stroke"
       />
+
       <path
         d="M24 45c3-4 6-7 8-7s5 3 8 7"
         className="icon-stroke"
@@ -22,11 +32,26 @@ function AidIcon() {
 
 function OrphanIcon() {
   return (
-    <svg viewBox="0 0 64 64" className="service-icon-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 64 64"
+      className="service-icon-svg"
+      aria-hidden="true"
+    >
       <circle cx="32" cy="32" r="30" />
 
-      <circle cx="23" cy="23" r="5" className="icon-fill" />
-      <circle cx="41" cy="23" r="5" className="icon-fill" />
+      <circle
+        cx="23"
+        cy="23"
+        r="5"
+        className="icon-fill"
+      />
+
+      <circle
+        cx="41"
+        cy="23"
+        r="5"
+        className="icon-fill"
+      />
 
       <path
         d="M17 34c1-7 11-7 12 0v10H17V34Zm18 0c1-7 11-7 12 0v10H35V34Z"
@@ -50,7 +75,11 @@ function OrphanIcon() {
 
 function JobsIcon() {
   return (
-    <svg viewBox="0 0 64 64" className="service-icon-svg" aria-hidden="true">
+    <svg
+      viewBox="0 0 64 64"
+      className="service-icon-svg"
+      aria-hidden="true"
+    >
       <circle cx="32" cy="32" r="30" />
 
       <rect
@@ -288,6 +317,191 @@ function LeafDecoration() {
   )
 }
 
+/* =====================================================
+   بطاقات مختلطة من المساعدات والأيتام
+   ===================================================== */
+
+function FeaturedPrograms() {
+  const programs = organizations
+    .filter(
+      (organization) =>
+        Array.isArray(organization.sections) &&
+        (
+          organization.sections.includes('aids') ||
+          organization.sections.includes('orphans')
+        )
+    )
+    .slice(0, 8)
+
+  return (
+    <section className="featured-programs">
+
+      <ScrollReveal direction="up">
+        <div className="featured-programs-header">
+
+          <div className="section-title-decoration">
+            <span></span>
+
+            <h3>
+              أبرز الجهات والبرامج
+            </h3>
+
+            <span></span>
+          </div>
+
+          <p>
+            روابط مختارة للمساعدات وبرامج تسجيل ورعاية الأيتام
+            من الجهات المدرجة في دليل المستقر.
+          </p>
+
+        </div>
+      </ScrollReveal>
+
+      <div className="featured-programs-list">
+
+        {programs.map((organization, index) => {
+
+          const isOrphan =
+            organization.sections.includes('orphans')
+
+          const isAid =
+            organization.sections.includes('aids')
+
+          const category =
+            isOrphan && isAid
+              ? 'مساعدات وأيتام'
+              : isOrphan
+                ? 'تسجيل الأيتام'
+                : 'مساعدات'
+
+          const link =
+            isOrphan
+              ? `/orphans/${organization.slug}`
+              : `/aids/${organization.slug}`
+
+          return (
+            <ScrollReveal
+              key={organization.id}
+              direction={index % 2 === 0 ? 'right' : 'left'}
+              delay={index * 70}
+            >
+              <a
+                href={link}
+                className="featured-program-card"
+              >
+
+                <div className="featured-program-logo">
+
+                  {organization.logo ? (
+                    <img
+                      src={organization.logo}
+                      alt=""
+                    />
+                  ) : (
+                    <span>
+                      {isOrphan ? '👨‍👩‍👧' : '🤝'}
+                    </span>
+                  )}
+
+                </div>
+
+                <div className="featured-program-content">
+
+                  <span className="featured-program-category">
+                    {category}
+                  </span>
+
+                  <h4>
+                    {organization.name}
+                  </h4>
+
+                  {organization.description && (
+                    <p>
+                      {organization.description}
+                    </p>
+                  )}
+
+                  <span className="featured-program-link">
+                    عرض التفاصيل
+                    <span>←</span>
+                  </span>
+
+                </div>
+
+              </a>
+            </ScrollReveal>
+          )
+        })}
+
+      </div>
+
+      <ScrollReveal direction="up" delay={100}>
+        <div className="featured-programs-footer">
+
+          <a
+            href="/aids"
+            className="featured-programs-more"
+          >
+            عرض جميع المساعدات
+            <span>←</span>
+          </a>
+
+          <a
+            href="/orphans"
+            className="featured-programs-more"
+          >
+            عرض جميع برامج الأيتام
+            <span>←</span>
+          </a>
+
+        </div>
+      </ScrollReveal>
+
+    </section>
+  )
+}
+
+function JobsNotice() {
+  return (
+    <section className="jobs-notice">
+
+      <div className="jobs-notice-icon">
+        💼
+      </div>
+
+      <div className="jobs-notice-content">
+
+        <span className="jobs-notice-label">
+          ملاحظة مهمة
+        </span>
+
+        <h3>
+          تبحث عن فرصة عمل؟
+        </h3>
+
+        <p>
+          يركز المستقر بشكل أساسي على تسهيل الوصول إلى
+          المساعدات وبرامج تسجيل ورعاية الأيتام.
+          وللاطلاع على فرص العمل المتاحة، يمكنك زيارة
+          موقع Jobs.ps والبحث عن الوظيفة المناسبة لك.
+        </p>
+
+      </div>
+
+      <a
+        href="https://www.jobs.ps/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="jobs-notice-button"
+      >
+        استكشف فرص العمل
+        <span>↗</span>
+      </a>
+
+    </section>
+  )
+}
+
 function Home() {
   return (
     <main className="home">
@@ -295,348 +509,396 @@ function Home() {
       {/* =====================================================
           Hero
       ===================================================== */}
-      <section className="hero">
 
-        <div className="hero-image">
-          <img
-            src={heroImage}
-            alt="طفل يحمل نبتة"
-          />
-        </div>
+      <ScrollReveal direction="up">
+        <section className="hero">
 
-        <div className="hero-content">
+          <div className="hero-image">
+            <img
+              src={heroImage}
+              alt="طفل يحمل نبتة"
+            />
+          </div>
 
-          <span className="hero-small-title">
-            🌿 معًا نحو مستقبل أفضل
-          </span>
+          <div className="hero-content">
 
-          <h1>
-            مستقر اليتيم
-          </h1>
+            <span className="hero-small-title">
+              🌿 معًا نحو مستقبل أفضل
+            </span>
 
-          <h2>
-            نساعدك في الوصول إلى ما تحتاجه
-          </h2>
+            <h1>
+              مستقر اليتيم
+            </h1>
 
-          <p className="hero-description">
-            من خلال جمع روابط المساعدات، وتسهيل تسجيل الأيتام،
-            وفتح أبواب فرص العمل والتمكين للأسرة.
-          </p>
+            <h2>
+              نساعدك في الوصول إلى ما تحتاجه
+            </h2>
 
-          <div className="hero-buttons">
+            <p className="hero-description">
+              من خلال جمع روابط المساعدات، وتسهيل تسجيل الأيتام،
+              وفتح أبواب فرص العمل والتمكين للأسرة.
+            </p>
 
-            <a
-              href="/aids"
-              className="hero-button primary"
-            >
-              استكشف المساعدات
-              <span>←</span>
-            </a>
+            <div className="hero-buttons">
 
-            <a
-              href="/orphans"
-              className="hero-button secondary"
-            >
-              تسجيل الأيتام
-              <span>←</span>
-            </a>
+              <a
+                href="/aids"
+                className="hero-button primary"
+              >
+                استكشف المساعدات
+                <span>←</span>
+              </a>
+
+              <a
+                href="/orphans"
+                className="hero-button secondary"
+              >
+                تسجيل الأيتام
+                <span>←</span>
+              </a>
+
+            </div>
 
           </div>
 
-        </div>
-
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* =====================================================
           الخدمات الرئيسية
       ===================================================== */}
+
       <section className="services">
 
-        <div className="services-header">
+        <ScrollReveal direction="up">
+          <div className="services-header">
 
-          <div className="section-title-decoration">
-            <span></span>
+            <div className="section-title-decoration">
+              <span></span>
 
-            <h3>
-              خدماتنا الرئيسية
-            </h3>
+              <h3>
+                خدماتنا الرئيسية
+              </h3>
 
-            <span></span>
+              <span></span>
+            </div>
+
+            <p>
+              نقدم لك روابط موثوقة ومباشرة لأهم الخدمات
+              التي تحتاجها أنت وأسرتك.
+            </p>
+
           </div>
-
-          <p>
-            نقدم لك روابط موثوقة ومباشرة لأهم الخدمات
-            التي تحتاجها أنت وأسرتك.
-          </p>
-
-        </div>
+        </ScrollReveal>
 
         <div className="service-cards">
 
           {/* المساعدات */}
-          <a
-            href="/aids"
-            className="service-card service-card-aids"
-          >
 
-            <div className="service-icon">
-              <AidIcon />
-            </div>
+          <ScrollReveal direction="right" delay={0}>
+            <a
+              href="/aids"
+              className="service-card service-card-aids"
+            >
 
-            <div className="service-card-content">
+              <div className="service-icon">
+                <AidIcon />
+              </div>
 
-              <h4>
-                المساعدات الإنسانية
-              </h4>
+              <div className="service-card-content">
 
-              <p>
-                روابط المساعدات المالية والعينية من
-                المؤسسات الرسمية والموثوقة.
-              </p>
+                <h4>
+                  المساعدات الإنسانية
+                </h4>
 
-              <span className="card-link">
-                استكشف الروابط
-                <span>←</span>
-              </span>
+                <p>
+                  روابط المساعدات المالية والعينية من
+                  المؤسسات الرسمية والموثوقة.
+                </p>
 
-            </div>
+                <span className="card-link">
+                  استكشف الروابط
+                  <span>←</span>
+                </span>
 
-            <div className="service-art service-art-aids">
-              <AidsArt />
-            </div>
+              </div>
 
-          </a>
+              <div className="service-art service-art-aids">
+                <AidsArt />
+              </div>
+
+            </a>
+          </ScrollReveal>
 
           {/* الأيتام */}
-          <a
-            href="/orphans"
-            className="service-card service-card-orphans"
-          >
 
-            <div className="service-icon">
-              <OrphanIcon />
-            </div>
+          <ScrollReveal direction="up" delay={100}>
+            <a
+              href="/orphans"
+              className="service-card service-card-orphans"
+            >
 
-            <div className="service-card-content">
+              <div className="service-icon">
+                <OrphanIcon />
+              </div>
 
-              <h4>
-                تسجيل ورعاية الأيتام
-              </h4>
+              <div className="service-card-content">
 
-              <p>
-                روابط التسجيل والكفالة والرعاية في
-                المؤسسات الرسمية والموثوقة.
-              </p>
+                <h4>
+                  تسجيل ورعاية الأيتام
+                </h4>
 
-              <span className="card-link">
-                استكشف الروابط
-                <span>←</span>
-              </span>
+                <p>
+                  روابط التسجيل والكفالة والرعاية في
+                  المؤسسات الرسمية والموثوقة.
+                </p>
 
-            </div>
+                <span className="card-link">
+                  استكشف الروابط
+                  <span>←</span>
+                </span>
 
-            <div className="service-art service-art-orphans">
-              <OrphansArt />
-            </div>
+              </div>
 
-          </a>
+              <div className="service-art service-art-orphans">
+                <OrphansArt />
+              </div>
+
+            </a>
+          </ScrollReveal>
 
           {/* فرص العمل */}
-          <a
-            href="https://ضع-هنا-رابط-موقع-الوظائف.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="service-card service-card-jobs"
-          >
 
-            <div className="service-icon">
-              <JobsIcon />
-            </div>
+          <ScrollReveal direction="left" delay={200}>
+            <a
+              href="https://www.jobs.ps/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="service-card service-card-jobs"
+            >
 
-            <div className="service-card-content">
+              <div className="service-icon">
+                <JobsIcon />
+              </div>
 
-              <h4>
-                فرص العمل والتمكين
-              </h4>
+              <div className="service-card-content">
 
-              <p>
-                فرصة عمل قد تكون بداية لاستقرار أفضل.
-                يمكنك الاطلاع على الوظائف المتاحة عبر
-                منصتنا المتخصصة بالوظائف.
-              </p>
+                <h4>
+                  وظائف وفرص عمل
+                </h4>
 
-              <span className="card-link">
-                اكتشف فرص العمل
-                <span>←</span>
-              </span>
+                <p>
+                  فرصة عمل قد تكون بداية لاستقرار أفضل.
+                  يمكنك الاطلاع على الوظائف المتاحة عبر
+                  موقع Jobs.ps.
+                </p>
 
-              <small className="external-note">
-                🔗 ينتقل إلى الموقع الخارجي
-              </small>
+                <span className="card-link">
+                  اكتشف فرص العمل
+                  <span>←</span>
+                </span>
 
-            </div>
+                <small className="external-note">
+                  🔗 ينتقل إلى الموقع الخارجي
+                </small>
 
-            <div className="service-art service-art-jobs">
-              <JobsArt />
-            </div>
+              </div>
 
-          </a>
+              <div className="service-art service-art-jobs">
+                <JobsArt />
+              </div>
+
+            </a>
+          </ScrollReveal>
 
         </div>
 
-        </section>
-{/* ===================================================
-    تواصل معنا والمساعدة
-=================================================== */}
-            <div
-              className="help-section"
-              id="help-section"
+      </section>
+
+      {/* =====================================================
+          أبرز الجهات والبرامج
+      ===================================================== */}
+
+      <FeaturedPrograms />
+
+      {/* =====================================================
+          ملاحظة مهمة عن الوظائف
+      ===================================================== */}
+
+      <ScrollReveal direction="up">
+        <JobsNotice />
+      </ScrollReveal>
+
+      {/* =====================================================
+          تواصل معنا والمساعدة
+      ===================================================== */}
+
+      <ScrollReveal direction="right">
+        <div
+          className="help-section"
+          id="help-section"
+        >
+
+          <div className="help-decor help-decor-right">
+            <LeafDecoration />
+          </div>
+
+          <div className="help-icon">
+            🎧
+          </div>
+
+          <div className="help-content">
+
+            <h3>
+              تحتاج إلى مساعدة؟
+            </h3>
+
+            <p>
+              إذا لم تتمكن من التسجيل بنفسك، يمكنك التواصل
+              معنا للمساعدة في التسجيل والإجابة عن استفساراتك.
+            </p>
+
+          </div>
+
+          <div className="help-actions">
+
+            <a
+              href="https://wa.me/972595405711"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="help-button"
             >
-              <div className="help-decor help-decor-right">
-                <LeafDecoration />
-              </div>
+              <span>💬</span>
+              تواصل معنا
+            </a>
 
-              <div className="help-icon">
-                🎧
-              </div>
+            <a
+              href="https://whatsapp.com/channel/0029Vadr0jg6buMGixWyWu1F"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="help-button help-channel-button"
+            >
+              <span>📢</span>
+              انضم إلى القناة
+            </a>
 
-              <div className="help-content">
+          </div>
 
-                <h3>
-                  تحتاج إلى مساعدة؟
-                </h3>
+          <div className="help-decor help-decor-left">
+            <LeafDecoration />
+          </div>
 
-                <p>
-                  إذا لم تتمكن من التسجيل بنفسك، يمكنك التواصل
-                  معنا للمساعدة في التسجيل والإجابة على استفساراتك.
-                </p>
-
-              </div>
-
-              <div className="help-actions">
-
-                <a
-                  href="https://wa.me/972595405711"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="help-button"
-                >
-                  <span>💬</span>
-                  تواصل معنا
-                </a>
-
-                <a
-                  href="https://whatsapp.com/channel/0029Vadr0jg6buMGixWyWu1F"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="help-button help-channel-button"
-                >
-                  <span>📢</span>
-                  انضم إلى القناة
-                </a>
-
-              </div>
-
-              <div className="help-decor help-decor-left">
-                <LeafDecoration />
-              </div>
-            </div>
+        </div>
+      </ScrollReveal>
 
       {/* =====================================================
           عن مستقر اليتيم
       ===================================================== */}
-      <section
-        className="about-section"
-        id="about"
-      >
 
-        <div className="about-content">
+      <ScrollReveal direction="left">
+        <section
+          className="about-section"
+          id="about"
+        >
+
+          <div className="about-content">
+
+            <div className="section-title-decoration">
+
+              <span></span>
+
+              <h3>
+                عن مستقر اليتيم 🌿
+              </h3>
+
+              <span></span>
+
+            </div>
+
+            <p className="about-main-text">
+              مستقر اليتيم هو دليل إلكتروني يهدف إلى تسهيل
+              الوصول إلى المساعدات وبرامج رعاية الأيتام
+              وفرص العمل والتمكين من خلال جمع الروابط
+              المهمة في مكان واحد.
+            </p>
+
+            <div className="about-points">
+
+              <ScrollReveal direction="right" delay={0}>
+                <div>
+                  <span>🔗</span>
+
+                  <p>
+                    روابط مباشرة للجهات والبرامج المعلنة
+                    عن فرص المساعدة.
+                  </p>
+                </div>
+              </ScrollReveal>
+
+              <ScrollReveal direction="right" delay={100}>
+                <div>
+                  <span>🔐</span>
+
+                  <p>
+                    لا نطلب منك إدخال بيانات شخصية حساسة
+                    عبر الموقع.
+                  </p>
+                </div>
+              </ScrollReveal>
+
+              <ScrollReveal direction="right" delay={200}>
+                <div>
+                  <span>ℹ️</span>
+
+                  <p>
+                    الموقع دليل للمساعدات ولا يضمن قبول أي
+                    طلب، فالقرار يعود للجهة المقدمة للخدمة.
+                  </p>
+                </div>
+              </ScrollReveal>
+
+              <ScrollReveal direction="right" delay={300}>
+                <div>
+                  <span>🤝</span>
+
+                  <p>
+                    نهدف إلى تسهيل الوصول إلى الخدمات
+                    والمعلومات المهمة للأسر والأيتام.
+                  </p>
+                </div>
+              </ScrollReveal>
+
+            </div>
+
+          </div>
+
+        </section>
+      </ScrollReveal>
+
+      {/* =====================================================
+          الرسالة الختامية
+      ===================================================== */}
+
+      <ScrollReveal direction="up">
+        <section className="home-bottom-message">
 
           <div className="section-title-decoration">
 
             <span></span>
 
             <h3>
-              عن مستقر اليتيم 🌿
+              معًا... نخلق فرصة لحياة أفضل
             </h3>
 
             <span></span>
 
           </div>
 
-          <p className="about-main-text">
-            مستقر اليتيم هو دليل إلكتروني يهدف إلى تسهيل
-            الوصول إلى المساعدات وبرامج رعاية الأيتام
-            وفرص العمل والتمكين من خلال جمع الروابط
-            المهمة في مكان واحد.
-          </p>
-
-          <div className="about-points">
-
-            <div>
-              <span>🔗</span>
-
-              <p>
-                روابط مباشرة للجهات والبرامج المعلنة
-                عن فرص المساعدة.
-              </p>
-            </div>
-
-            <div>
-              <span>🔐</span>
-
-              <p>
-                لا نطلب منك إدخال بيانات شخصية حساسة
-                عبر الموقع.
-              </p>
-            </div>
-
-            <div>
-              <span>ℹ️</span>
-
-              <p>
-                الموقع دليل للمساعدات ولا يضمن قبول أي
-                طلب، فالقرار يعود للجهة المقدمة للخدمة.
-              </p>
-            </div>
-
-            <div>
-              <span>🤝</span>
-
-              <p>
-                نهدف إلى تسهيل الوصول إلى الخدمات
-                والمعلومات المهمة للأسر والأيتام.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* =====================================================
-          الرسالة الختامية
-      ===================================================== */}
-      <section className="home-bottom-message">
-
-        <div className="section-title-decoration">
-
-          <span></span>
-
-          <h3>
-            معًا... نخلق فرصة لحياة أفضل
-          </h3>
-
-          <span></span>
-
-        </div>
-
-    
-      </section>
+        </section>
+      </ScrollReveal>
 
     </main>
-            )
+  )
 }
 
 export default Home

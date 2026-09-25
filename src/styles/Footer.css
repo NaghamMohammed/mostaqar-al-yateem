@@ -1,0 +1,271 @@
+/* =========================================================
+   مستقر اليتيم - Footer.css
+   Footer
+   Desktop + Tablet + Mobile
+   ========================================================= */
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+  width: 100%;
+
+  padding: 50px 6% 0;
+
+  background: #eef7f2;
+
+  direction: rtl;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.footer-content {
+  display: grid;
+
+  grid-template-columns:
+    1.5fr 1fr 1.2fr;
+
+  gap: 50px;
+
+  align-items: start;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   FOOTER ABOUT
+   ========================================================= */
+
+.footer-about h3 {
+  margin: 0 0 15px;
+
+  color: #2f6f55;
+
+  font-size: 24px;
+
+  font-weight: 700;
+}
+
+.footer-about p {
+  max-width: 500px;
+
+  margin: 0;
+
+  color: #6b7f74;
+
+  font-size: 15px;
+
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   FOOTER LINKS
+   ========================================================= */
+
+.footer-links {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.footer-links h4 {
+  margin: 0 0 10px;
+
+  color: #2f6f55;
+
+  font-size: 18px;
+}
+
+.footer-links a {
+  color: #5f7168;
+
+  text-decoration: none;
+
+  font-size: 15px;
+
+  transition: 0.2s;
+}
+
+.footer-links a:hover {
+  color: #2f8f68;
+
+  transform: translateX(-3px);
+}
+
+
+/* =========================================================
+   FOOTER DEVELOPER
+   ========================================================= */
+
+.footer-developer {
+  padding-right: 45px;
+
+  border-right: 1px solid #d8e9e1;
+}
+
+.footer-developer h4 {
+  margin: 0 0 14px;
+
+  color: #2f6f55;
+
+  font-size: 20px;
+}
+
+.footer-developer p {
+  margin: 0 0 18px;
+
+  color: #58766a;
+
+  font-size: 15px;
+
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   DEVELOPER SOCIAL
+   ========================================================= */
+
+.developer-social {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+.developer-social a {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: #315c4a;
+
+  text-decoration: none;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.developer-social a svg {
+  font-size: 22px;
+}
+
+.developer-social a:hover {
+  color: #2f8f68;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   FOOTER BOTTOM
+   ========================================================= */
+
+.footer-bottom {
+  margin-top: 30px;
+
+  padding: 20px 0;
+
+  border-top: 1px solid #dceee4;
+
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+
+  color: #7a8b83;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .footer-content {
+    grid-template-columns:
+      1.2fr 1fr;
+  }
+
+  .footer-developer {
+    grid-column: 1 / -1;
+
+    padding-right: 0;
+
+    padding-top: 25px;
+
+    border-right: none;
+
+    border-top: 1px solid #d8e9e1;
+  }
+}
+
+
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .footer-content {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+
+  .footer-about p {
+    margin: 0;
+  }
+
+  .footer-links {
+    align-items: flex-start;
+  }
+
+  .footer-developer {
+    grid-column: auto;
+
+    border-right: none;
+
+    border-top: 1px solid #d8e9e1;
+
+    padding-right: 0;
+
+    padding-top: 25px;
+  }
+}
+
+
+/* =========================================================
+   PHONE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .footer {
+    padding: 40px 6% 0;
+  }
+
+  .developer-social {
+    flex-wrap: wrap;
+  }
+}

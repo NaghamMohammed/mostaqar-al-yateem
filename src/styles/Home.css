@@ -1,0 +1,1794 @@
+/* =========================================================
+   مستقر اليتيم - Home.css
+   Home Page
+   Desktop + Tablet + Mobile
+   ========================================================= */
+
+
+/* =========================================================
+   HOME
+   ========================================================= */
+
+.home {
+  width: 100%;
+
+  min-height: 100vh;
+
+  direction: rtl;
+
+  background: #fbfaf5;
+
+  color: #245c4b;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+  width: 100%;
+
+  min-height: 420px;
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 52% 48%;
+
+  direction: ltr;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      #eef7f2 0%,
+      #f7faf5 54%,
+      #fffaf0 100%
+    );
+}
+
+
+/* =========================================================
+   HERO IMAGE
+   ========================================================= */
+
+.hero-image {
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  height: 100%;
+
+  position: relative;
+
+  overflow: hidden;
+
+  z-index: 1;
+
+  border: none;
+
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 1) 50%,
+      rgba(0, 0, 0, 0) 95%
+    );
+
+  mask-image:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 1) 50%,
+      rgba(0, 0, 0, 0) 95%
+    );
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+  border: none;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.hero-content {
+  grid-column: 2;
+  grid-row: 1;
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 60px 7% 80px 5%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: flex-start;
+
+  direction: rtl;
+
+  text-align: right;
+
+  position: relative;
+
+  z-index: 3;
+}
+
+.hero-small-title {
+  display: inline-block;
+
+  margin-bottom: 8px;
+
+  color: #579979;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+}
+
+.hero-content h1 {
+  margin: 0 0 6px;
+
+  color: #287761;
+
+  font-size: 46px;
+
+  font-weight: 800;
+
+  line-height: 1.25;
+}
+
+.hero-content h2 {
+  margin: 0 0 16px;
+
+  color: #226955;
+
+  font-size: 24px;
+
+  font-weight: 700;
+
+  line-height: 1.5;
+}
+
+.hero-description {
+  max-width: 570px;
+
+  margin: 0;
+
+  color: #60766d;
+
+  font-size: 16px;
+
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+   ========================================================= */
+
+.hero-buttons {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.hero-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 11px 24px;
+
+  border-radius: 28px;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  transition: all 0.25s ease;
+
+  box-shadow:
+    0 4px 10px rgba(40, 119, 97, 0.1);
+}
+
+.hero-button.primary {
+  background: #25866d;
+
+  color: #ffffff;
+}
+
+.hero-button.primary:hover {
+  background: #1e6d58;
+}
+
+.hero-button.secondary {
+  background: #ffffff;
+
+  color: #287761;
+
+  border: 1px solid #cfe3d9;
+}
+
+.hero-button.secondary:hover {
+  background: #f4faf7;
+}
+
+.hero-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 6px 15px rgba(40, 119, 97, 0.15);
+}
+
+
+/* =========================================================
+   HERO WAVE
+   ========================================================= */
+
+.hero::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+
+  height: 80px;
+
+  background: #ffffff;
+
+  z-index: 4;
+
+  pointer-events: none;
+
+  clip-path:
+    ellipse(
+      60% 60px at 50% 80px
+    );
+}
+
+
+/* =========================================================
+   SERVICES
+   ========================================================= */
+
+.services {
+  width: 100%;
+
+  padding: 42px 4% 48px;
+
+  background: #fbfaf5;
+
+  text-align: center;
+}
+
+.services-header {
+  max-width: 760px;
+
+  margin: 0 auto 28px;
+}
+
+.section-title-decoration {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+}
+
+.section-title-decoration span {
+  display: block;
+
+  width: 50px;
+  height: 2px;
+
+  background: #72a992;
+}
+
+.services-header h3,
+.about-section h3 {
+  margin: 0;
+
+  color: #287761;
+
+  font-size: 29px;
+
+  line-height: 1.5;
+}
+
+.services-header > p {
+  margin: 8px auto 0;
+
+  color: #71847b;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   SERVICE CARDS
+   ========================================================= */
+
+.service-cards {
+  width: 100%;
+
+  max-width: 1120px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.service-card {
+  min-height: 350px;
+
+  padding: 24px 20px;
+
+  border-radius: 16px;
+
+  text-decoration: none;
+
+  text-align: center;
+
+  border: 1px solid transparent;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  transition: 0.25s;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 14px 28px rgba(38, 93, 76, 0.10);
+}
+
+.service-card-aids {
+  background: #eff9f5;
+
+  border-color: #cce9dc;
+}
+
+.service-card-orphans {
+  background: #fff4f1;
+
+  border-color: #f3d9d3;
+}
+
+.service-card-jobs {
+  background: #eef8fc;
+
+  border-color: #cce5ef;
+}
+
+
+/* =========================================================
+   SERVICE ICON
+   ========================================================= */
+
+.service-icon {
+  width: 70px;
+  height: 70px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 14px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.72);
+
+  font-size: 35px;
+
+  position: relative;
+
+  z-index: 3;
+}
+
+.service-icon-svg {
+  width: 70%;
+  height: 70%;
+
+  overflow: visible;
+}
+
+.service-icon-svg > circle:first-child {
+  fill: currentColor;
+
+  opacity: 0.10;
+}
+
+.service-icon-svg .icon-fill {
+  fill: currentColor;
+
+  stroke: none;
+}
+
+.service-icon-svg .icon-stroke,
+.service-icon-svg .icon-stroke-box {
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 2.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+}
+
+.service-card-aids .service-icon,
+.service-card-aids .service-icon-svg {
+  color: #13866d;
+}
+
+.service-card-orphans .service-icon,
+.service-card-orphans .service-icon-svg {
+  color: #e97c78;
+}
+
+.service-card-jobs .service-icon,
+.service-card-jobs .service-icon-svg {
+  color: #2585b9;
+}
+
+
+/* =========================================================
+   SERVICE CONTENT
+   ========================================================= */
+
+.service-card-content {
+  flex: 1;
+
+  width: 100%;
+
+  position: relative;
+
+  z-index: 3;
+}
+
+.service-card-content h4 {
+  margin: 0 0 9px;
+
+  color: #286c5b;
+
+  font-size: 21px;
+
+  line-height: 1.5;
+}
+
+.service-card-content p {
+  max-width: 290px;
+
+  margin: 0 auto;
+
+  color: #607a70;
+
+  font-size: 14px;
+
+  line-height: 1.85;
+}
+
+
+/* =========================================================
+   SERVICE CARD LINK
+   ========================================================= */
+
+.card-link {
+  min-width: 165px;
+
+  margin-top: 18px;
+
+  padding: 9px 16px;
+
+  border-radius: 28px;
+
+  background: #27856d;
+
+  color: #ffffff;
+
+  display: inline-flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 12px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  position: relative;
+
+  z-index: 4;
+}
+
+.card-link span {
+  font-size: 18px;
+}
+
+.external-note {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #71909b;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   SERVICE ART
+   ========================================================= */
+
+.service-art {
+  position: absolute;
+
+  right: 0;
+  left: 0;
+
+  bottom: -2px;
+
+  height: 145px;
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.service-art-svg {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  overflow: visible;
+}
+
+.service-art-aids {
+  color: #74c5a9;
+}
+
+.service-art-orphans {
+  color: #ee9994;
+}
+
+.service-art-jobs {
+  color: #63b5d5;
+}
+
+.service-card::after {
+  content: "";
+
+  position: absolute;
+
+  right: 0;
+  left: 0;
+
+  bottom: 0;
+
+  height: 125px;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0)
+    );
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   FEATURED PROGRAMS
+   ========================================================= */
+
+.featured-programs {
+  width: min(1120px, 92%);
+
+  margin: 35px auto 45px;
+
+  direction: rtl;
+}
+
+.featured-programs-header {
+  text-align: center;
+
+  margin-bottom: 22px;
+}
+
+.featured-programs-header p {
+  margin: 8px auto 0;
+
+  color: #71847b;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+.featured-programs-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 14px;
+}
+
+.featured-program-card {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe9e4;
+
+  border-radius: 16px;
+
+  text-decoration: none;
+
+  color: inherit;
+
+  transition: 0.25s ease;
+}
+
+.featured-program-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #b9d8ca;
+
+  box-shadow:
+    0 10px 22px rgba(38, 93, 76, 0.08);
+}
+
+.featured-program-logo {
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #eef7f2;
+
+  border-radius: 13px;
+
+  overflow: hidden;
+}
+
+.featured-program-logo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  padding: 6px;
+}
+
+.featured-program-logo span {
+  font-size: 21px;
+}
+
+.featured-program-content {
+  min-width: 0;
+}
+
+.featured-program-category {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #25866d;
+
+  font-size: 11px;
+
+  font-weight: 800;
+}
+
+.featured-program-content h4 {
+  margin: 0 0 5px;
+
+  color: #286c5b;
+
+  font-size: 15px;
+
+  line-height: 1.5;
+}
+
+.featured-program-content p {
+  margin: 0 0 8px;
+
+  color: #71847b;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+.featured-program-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  color: #287761;
+
+  font-size: 12px;
+
+  font-weight: 800;
+}
+
+.featured-programs-footer {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 18px;
+
+  flex-wrap: wrap;
+}
+
+.featured-programs-more {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 9px 15px;
+
+  border: 1px solid #cfe3d9;
+
+  border-radius: 22px;
+
+  background: #ffffff;
+
+  color: #287761;
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   JOBS NOTICE
+   ========================================================= */
+
+.jobs-notice {
+  width: min(1120px, 92%);
+
+  margin: 0 auto 50px;
+
+  padding: 20px 24px;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  direction: rtl;
+
+  background: #eef8fc;
+
+  border: 1px solid #cce5ef;
+
+  border-radius: 18px;
+}
+
+.jobs-notice-icon {
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border-radius: 14px;
+
+  font-size: 24px;
+}
+
+.jobs-notice-content {
+  flex: 1;
+}
+
+.jobs-notice-label {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #2585b9;
+
+  font-size: 11px;
+
+  font-weight: 800;
+}
+
+.jobs-notice-content h3 {
+  margin: 0 0 5px;
+
+  color: #286c5b;
+
+  font-size: 18px;
+}
+
+.jobs-notice-content p {
+  margin: 0;
+
+  color: #607a70;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+.jobs-notice-button {
+  flex-shrink: 0;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 10px 16px;
+
+  border-radius: 24px;
+
+  background: #2585b9;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+
+.about-section {
+  width: 100%;
+
+  padding: 65px 6% 70px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8faf4,
+      #eef7f2
+    );
+
+  direction: rtl;
+}
+
+.about-content {
+  max-width: 950px;
+
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+.about-main-text {
+  max-width: 800px;
+
+  margin: 22px auto 35px;
+
+  color: #637a70;
+
+  font-size: 16px;
+
+  line-height: 2;
+}
+
+.about-points {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 18px;
+}
+
+.about-points > div {
+  padding: 20px;
+
+  background: rgba(255, 255, 255, 0.78);
+
+  border: 1px solid #deebe4;
+
+  border-radius: 18px;
+
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 14px;
+
+  text-align: right;
+
+  transition: 0.25s ease;
+}
+
+.about-points > div:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 10px 25px rgba(47, 111, 85, 0.08);
+}
+
+.about-points span {
+  flex-shrink: 0;
+
+  font-size: 25px;
+}
+
+.about-points p {
+  margin: 0;
+
+  color: #657a72;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   HELP SECTION
+   ========================================================= */
+
+.help-section {
+  width: min(1120px, 92%);
+
+  max-width: 1120px;
+
+  margin: 35px auto;
+
+  padding: 24px 30px;
+
+  background: #edf7f1;
+
+  border: 1px solid #d6ebe0;
+
+  border-radius: 20px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 24px;
+
+  direction: rtl;
+
+  position: relative;
+
+  overflow: hidden;
+
+  text-align: center;
+}
+
+.help-icon {
+  width: 58px;
+  height: 58px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border-radius: 50%;
+
+  font-size: 27px;
+
+  box-shadow:
+    0 5px 15px rgba(40, 80, 65, 0.08);
+}
+
+.help-content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.help-content h3 {
+  margin: 0 0 5px;
+
+  color: #287761;
+
+  font-size: 19px;
+
+  font-weight: 800;
+}
+
+.help-content p {
+  margin: 0;
+
+  color: #647b71;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   HELP BUTTONS
+   ========================================================= */
+
+.help-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-shrink: 0;
+}
+
+.help-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 125px;
+
+  padding: 11px 17px;
+
+  border-radius: 25px;
+
+  background: #27856d;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  box-shadow:
+    0 5px 14px rgba(39, 133, 109, 0.14);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.help-button:hover {
+  background: #2f6f55;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 18px rgba(39, 133, 109, 0.18);
+}
+
+.help-button span {
+  font-size: 16px;
+}
+
+
+/* =========================================================
+   WHATSAPP CHANNEL BUTTON
+   ========================================================= */
+
+.help-channel-button {
+  background: #ffffff;
+
+  color: #287761;
+
+  border: 1px solid #c9e2d6;
+
+  box-shadow: none;
+}
+
+.help-channel-button:hover {
+  background: #f7fbf8;
+
+  color: #216650;
+
+  border-color: #a9d0bd;
+}
+
+
+/* =========================================================
+   HELP DECORATIONS
+   ========================================================= */
+
+.help-decor {
+  position: absolute;
+
+  color: #4f9677;
+
+  pointer-events: none;
+}
+
+.help-decor-right {
+  right: -10px;
+
+  bottom: -18px;
+}
+
+.help-decor-left {
+  left: -10px;
+
+  top: -18px;
+
+  transform: scaleX(-1);
+}
+
+
+/* =========================================================
+   HOME BOTTOM MESSAGE
+   ========================================================= */
+
+.home-bottom-message {
+  position: relative;
+
+  padding: 24px 6% 45px;
+
+  background: #eef7f2;
+
+  text-align: center;
+
+  overflow: hidden;
+}
+
+.home-bottom-message::before {
+  content: "";
+
+  position: absolute;
+
+  left: -8%;
+  top: -40px;
+
+  width: 116%;
+  height: 90px;
+
+  background: #fbfaf5;
+
+  border-radius: 50%;
+}
+
+.home-bottom-message .section-title-decoration {
+  position: relative;
+
+  z-index: 1;
+}
+
+.home-bottom-message h3 {
+  margin: 0;
+
+  color: #287761;
+
+  font-size: 19px;
+}
+
+.home-bottom-links {
+  position: relative;
+
+  z-index: 1;
+
+  max-width: 650px;
+
+  margin: 18px auto 0;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 0;
+}
+
+.home-bottom-links > div {
+  min-width: 145px;
+
+  padding: 0 20px;
+
+  border-left: 1px solid #cfe3d9;
+}
+
+.home-bottom-links > div:last-child {
+  border-left: 0;
+}
+
+.home-bottom-links span {
+  font-size: 20px;
+}
+
+.home-bottom-links p {
+  margin: 4px 0 0;
+
+  color: #5f7168;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   FEATURED PROGRAMS - RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+  .featured-programs-list {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+}
+
+
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  /* =======================================================
+     HERO
+     ======================================================= */
+
+  .hero {
+    min-height: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    direction: ltr;
+  }
+
+  .hero-image {
+    order: 1;
+
+    width: 100%;
+
+    height: 300px;
+
+    -webkit-mask-image: none;
+
+    mask-image: none;
+  }
+
+  .hero-image::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 38%;
+
+    top: auto;
+
+    bottom: 0;
+
+    right: 0;
+
+    background:
+      linear-gradient(
+        to top,
+        #fffaf0 0%,
+        rgba(255, 250, 240, 0.5) 45%,
+        rgba(255, 250, 240, 0) 100%
+      );
+  }
+
+  .hero-content {
+    order: 2;
+
+    width: 100%;
+
+    padding: 28px 7% 65px;
+
+    align-items: center;
+
+    text-align: center;
+
+    direction: rtl;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-content h2 {
+    font-size: 22px;
+  }
+
+  .hero-description {
+    margin: 0 auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+
+  /* =======================================================
+     SERVICES
+     ======================================================= */
+
+  .service-cards {
+    grid-template-columns: 1fr;
+
+    max-width: 500px;
+  }
+
+
+  /* =======================================================
+     HELP
+     ======================================================= */
+
+  .help-section {
+    width: 92%;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    flex-direction: column;
+
+    padding: 25px 20px;
+
+    text-align: center;
+  }
+
+  .help-content {
+    width: 100%;
+
+    flex: none;
+  }
+
+  .help-button {
+    width: 100%;
+  }
+
+
+  /* =======================================================
+     ABOUT
+     ======================================================= */
+
+  .about-section {
+    padding: 55px 6%;
+  }
+
+  .about-points {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* =======================================================
+     SERVICE ART
+     ======================================================= */
+
+  .service-art {
+    height: 120px;
+  }
+
+
+  /* =======================================================
+     SERVICE ICON
+     ======================================================= */
+
+  .service-icon-svg {
+    width: 72%;
+
+    height: 72%;
+  }
+}
+
+
+/* =========================================================
+   PHONE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  /* =======================================================
+     SERVICES
+     ======================================================= */
+
+  .services {
+    padding: 55px 6% 65px;
+  }
+
+  .services-header {
+    margin-bottom: 30px;
+  }
+
+  .services-header h3,
+  .about-section h3 {
+    font-size: 26px;
+  }
+
+  .services-header > p {
+    font-size: 15px;
+  }
+
+  .service-card {
+    min-height: auto;
+
+    padding: 28px 24px;
+  }
+
+  .service-icon {
+    width: 60px;
+    height: 60px;
+
+    font-size: 29px;
+  }
+
+  .service-card-content h4 {
+    font-size: 21px;
+  }
+
+  .service-card-content p {
+    font-size: 14px;
+  }
+
+
+  /* =======================================================
+     HELP
+     ======================================================= */
+
+  .help-section {
+    width: 88%;
+
+    margin: 30px auto;
+
+    padding: 25px 20px;
+
+    flex-direction: column;
+
+    gap: 15px;
+  }
+
+  .help-content {
+    width: 100%;
+  }
+
+  .help-content h3 {
+    font-size: 19px;
+  }
+
+  .help-content p {
+    font-size: 13px;
+  }
+
+  .help-actions {
+    width: 100%;
+
+    flex-direction: column;
+
+    gap: 10px;
+  }
+
+  .help-button {
+    width: 100%;
+
+    max-width: 280px;
+  }
+
+
+  /* =======================================================
+     ABOUT
+     ======================================================= */
+
+  .about-section {
+    padding: 55px 6%;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .featured-programs {
+    width: 92%;
+
+    margin: 25px auto 35px;
+  }
+
+  .featured-programs-list {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-program-card {
+    padding: 14px;
+  }
+
+  .jobs-notice {
+    width: 92%;
+
+    align-items: flex-start;
+
+    flex-wrap: wrap;
+
+    padding: 18px;
+
+    margin-bottom: 35px;
+  }
+
+  .jobs-notice-content {
+    flex: 1;
+  }
+
+  .jobs-notice-button {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+
+  /* =======================================================
+     HOME BOTTOM LINKS
+     ======================================================= */
+
+  .home-bottom-links {
+    flex-wrap: wrap;
+  }
+
+  .home-bottom-links > div {
+    min-width: 50%;
+
+    margin-bottom: 12px;
+  }
+
+
+  /* =======================================================
+     HELP
+     ======================================================= */
+
+  .help-section {
+    flex-direction: column;
+
+    text-align: center;
+
+    padding: 25px 18px;
+  }
+
+  .help-button {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+
+  /* =======================================================
+     SERVICE ART
+     ======================================================= */
+
+  .service-art {
+    height: 115px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+  .featured-programs-header p {
+    font-size: 13px;
+  }
+
+  .featured-program-logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .featured-program-content h4 {
+    font-size: 14px;
+  }
+
+  .featured-programs-footer {
+    flex-direction: column;
+  }
+
+  .featured-programs-more {
+    justify-content: center;
+  }
+
+  .jobs-notice {
+    gap: 12px;
+
+    padding: 16px;
+  }
+
+  .jobs-notice-icon {
+    width: 45px;
+    height: 45px;
+
+    font-size: 21px;
+  }
+
+  .jobs-notice-content h3 {
+    font-size: 16px;
+  }
+
+  .jobs-notice-content p {
+    font-size: 12px;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  /* =======================================================
+     HERO
+     ======================================================= */
+
+  .hero-image {
+    height: 250px;
+  }
+
+  .hero-content {
+    padding: 22px 6% 55px;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-content h2 {
+    font-size: 20px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+
+    width: 100%;
+  }
+
+  .hero-button {
+    width: 100%;
+  }
+
+
+  /* =======================================================
+     SERVICES
+     ======================================================= */
+
+  .services {
+    padding-left: 5%;
+
+    padding-right: 5%;
+  }
+
+  .section-title-decoration {
+    gap: 10px;
+  }
+
+  .section-title-decoration span {
+    width: 30px;
+  }
+}
+
+
+@media (max-width: 420px) {
+
+  .hero-content h1 {
+    font-size: 31px;
+  }
+
+  .hero-content h2 {
+    font-size: 19px;
+  }
+
+  .services-header h3,
+  .about-section h3 {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,411 @@
+/* =========================================================
+   مستقر اليتيم
+   Orphans.css
+   Orphans Page
+   Desktop + Tablet + Mobile
+   ========================================================= */
+
+
+/* =========================================================
+   ORPHANS PAGE
+   ========================================================= */
+
+.orphans-page {
+  width: 100%;
+
+  min-height: 100vh;
+
+  padding: 45px 5% 70px;
+
+  direction: rtl;
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(220, 240, 230, 0.35),
+      transparent 30%
+    ),
+    #fbfaf5;
+}
+
+.orphans-header {
+  max-width: 850px;
+
+  margin: 0 auto 35px;
+
+  text-align: center;
+}
+
+.orphans-page h2 {
+  margin: 0 0 12px;
+
+  color: #245c4b;
+
+  font-size: 32px;
+
+  font-weight: 800;
+
+  line-height: 1.5;
+}
+
+.orphans-intro {
+  margin: 0;
+
+  color: #6f887d;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   ORPHAN CARDS
+   ========================================================= */
+
+.orphan-cards {
+  width: min(1120px, 100%);
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.orphan-card {
+  min-width: 0;
+
+  min-height: 310px;
+
+  padding: 28px 24px 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e1eee7;
+
+  border-radius: 20px;
+
+  color: #315b4d;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 5px 20px rgba(40, 80, 65, 0.06);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.orphan-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #c6ded2;
+
+  box-shadow:
+    0 14px 32px rgba(40, 80, 65, 0.12);
+}
+
+.orphan-card:active {
+  transform: translateY(-2px);
+}
+
+.orphan-card:focus-visible {
+  outline: 2px solid #1d8060;
+
+  outline-offset: 4px;
+}
+
+
+/* =========================================================
+   ORPHAN LOGO
+   ========================================================= */
+
+.orphan-logo {
+  width: 72px;
+  height: 72px;
+
+  margin-bottom: 18px;
+
+  display: block;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   ORPHAN FALLBACK ICON
+   ========================================================= */
+
+.orphan-icon {
+  width: 72px;
+  height: 72px;
+
+  margin-bottom: 18px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 18px;
+
+  background: #eef7f2;
+
+  font-size: 32px;
+}
+
+
+/* =========================================================
+   ORPHAN NAME
+   ========================================================= */
+
+.orphan-card h3 {
+  margin: 0 0 10px;
+
+  color: #245c4b;
+
+  font-size: 19px;
+
+  font-weight: 800;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   ORPHAN STATUS
+   ========================================================= */
+
+.orphan-status {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 13px;
+
+  padding: 6px 11px;
+
+  border-radius: 999px;
+
+  background: #eef7f2;
+
+  color: #4d7666;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   ORPHAN DESCRIPTION
+   ========================================================= */
+
+.orphan-card p {
+  width: 100%;
+
+  margin: 0;
+
+  color: #71877d;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   REGISTRATION REPRESENTATIVE
+   ========================================================= */
+
+.registration-representative {
+  width: 100%;
+
+  margin-top: 15px;
+
+  padding: 9px 12px;
+
+  border-radius: 10px;
+
+  background: #f4f9f6;
+
+  color: #5d796d;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  box-sizing: border-box;
+}
+
+.registration-representative strong {
+  color: #245c4b;
+}
+
+
+/* =========================================================
+   CARD ACTION
+   ========================================================= */
+
+.orphan-card .card-action {
+  margin-top: auto;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .orphan-cards {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .orphans-page {
+    padding: 35px 5% 55px;
+  }
+
+  .orphans-header {
+    margin-bottom: 28px;
+  }
+
+  .orphans-page h2 {
+    font-size: 27px;
+  }
+
+  .orphans-intro {
+    font-size: 14px;
+  }
+}
+
+
+/* =========================================================
+   PHONE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .orphan-cards {
+    width: 100%;
+
+    grid-template-columns: 1fr;
+
+    gap: 17px;
+  }
+
+  .orphan-card {
+    min-height: auto;
+
+    padding: 24px 20px 22px;
+  }
+
+  .orphan-logo,
+  .orphan-icon {
+    width: 65px;
+    height: 65px;
+  }
+
+  .orphan-card h3 {
+    font-size: 18px;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .orphans-page {
+    padding: 28px 11px 45px;
+  }
+
+  .orphans-header {
+    margin-bottom: 24px;
+  }
+
+  .orphans-page h2 {
+    font-size: 24px;
+
+    line-height: 1.45;
+  }
+
+  .orphans-intro {
+    font-size: 13px;
+
+    line-height: 1.75;
+  }
+
+  .orphan-cards {
+    gap: 14px;
+  }
+
+  .orphan-card {
+    padding: 21px 17px 20px;
+
+    border-radius: 17px;
+  }
+
+  .orphan-logo,
+  .orphan-icon {
+    width: 60px;
+    height: 60px;
+
+    margin-bottom: 15px;
+  }
+
+  .orphan-icon {
+    border-radius: 15px;
+
+    font-size: 28px;
+  }
+
+  .orphan-card h3 {
+    font-size: 17px;
+  }
+
+  .orphan-status {
+    font-size: 11px;
+  }
+
+  .orphan-card p {
+    font-size: 12px;
+  }
+
+  .registration-representative {
+    font-size: 11px;
+
+    padding: 8px 10px;
+  }
+}

@@ -1,0 +1,642 @@
+/* =========================================================
+   مستقر اليتيم - Header.css
+   Header + Navigation + Search
+   Desktop + Tablet + Mobile
+   ========================================================= */
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+  width: 100%;
+
+  min-height: 82px;
+
+  padding: 10px 5.5%;
+
+  background: #eef7f2;
+
+  border-bottom: 1px solid #dcebe4;
+
+  display: flex;
+  align-items: center;
+
+  gap: 24px;
+
+  direction: rtl;
+
+  position: relative;
+
+  z-index: 1000;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  text-decoration: none;
+}
+
+.logo img {
+  width: 175px;
+  height: auto;
+
+  display: block;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.nav {
+  flex: 1;
+
+  min-width: 0;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 28px;
+
+  margin-right: auto;
+
+  direction: rtl;
+}
+
+.nav > a {
+  position: relative;
+
+  color: #315b4d;
+
+  text-decoration: none;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  padding: 8px 0;
+
+  transition: color 0.2s ease;
+}
+
+.nav > a:hover {
+  color: #1d8060;
+}
+
+.nav > a.active {
+  color: #1d8060;
+}
+
+.nav > a.active::after {
+  content: "";
+
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: #1d8060;
+
+  border-radius: 10px;
+}
+
+
+/* =========================================================
+   HEADER ANCHOR LINKS
+   ========================================================= */
+
+.header-anchor-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 12px;
+
+  color: #285d4e;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  border-radius: 8px;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.header-anchor-link:hover {
+  color: #1f755d;
+
+  background: rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================================
+   SEARCH WRAPPER
+   ========================================================= */
+
+.search-wrapper {
+  position: relative;
+
+  flex-shrink: 0;
+
+  width: auto;
+  height: auto;
+
+  display: flex;
+  align-items: center;
+
+  z-index: 3000;
+}
+
+
+/* =========================================================
+   SEARCH BUTTON
+   ========================================================= */
+
+.search-button {
+  background: transparent !important;
+
+  border: none !important;
+
+  box-shadow: none !important;
+
+  padding: 0 !important;
+
+  margin: 0;
+
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto !important;
+  height: auto !important;
+
+  color: #315b4d;
+
+  transition: transform 0.2s ease;
+}
+
+.search-button:hover {
+  background: transparent !important;
+
+  transform: scale(1.05);
+}
+
+.search-button-icon {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  font-size: 15px;
+
+  line-height: 1;
+}
+
+.search-text {
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SEARCH CONTAINER
+   ========================================================= */
+
+.search-container {
+  position: fixed;
+
+  top: 92px;
+
+  left: 5.5%;
+  right: auto;
+
+  width: 350px;
+
+  max-width: calc(100vw - 30px);
+
+  padding: 12px;
+
+  background: #ffffff;
+
+  border: 1px solid #dcebe4;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 10px 30px rgba(40, 80, 65, 0.12);
+
+  z-index: 5000;
+}
+
+.search-container input {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+
+  padding: 11px 14px;
+
+  border: 1px solid #dcebe4;
+
+  border-radius: 10px;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  direction: rtl;
+
+  text-align: right;
+
+  background: #f8fbf9;
+}
+
+.search-container input:focus {
+  border-color: #8bbda9;
+
+  background: #ffffff;
+}
+
+
+/* =========================================================
+   SEARCH RESULTS
+   ========================================================= */
+
+.search-results {
+  margin-top: 8px;
+
+  max-height: 350px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px;
+
+  color: #315b4d;
+
+  text-decoration: none;
+
+  border-radius: 10px;
+
+  direction: rtl;
+
+  transition: background 0.2s ease;
+}
+
+.search-result:hover {
+  background: #eef7f2;
+}
+
+.search-result-logo {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background: #f3f8f5;
+
+  overflow: hidden;
+}
+
+.search-result-logo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.search-result-name {
+  display: flex;
+  flex-direction: column;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.search-result-info {
+  margin-top: 3px;
+
+  font-size: 11px;
+
+  font-weight: 400;
+
+  color: #789286;
+}
+
+.search-result-description {
+  margin-right: auto;
+
+  font-size: 11px;
+
+  color: #789286;
+
+  text-align: left;
+}
+
+.no-search-results {
+  padding: 15px;
+
+  text-align: center;
+
+  color: #789286;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   MOBILE MENU BUTTON
+   ========================================================= */
+
+.mobile-menu-button {
+  display: none;
+
+  background: transparent;
+
+  border: none;
+
+  color: #315b4d;
+
+  font-size: 25px;
+
+  cursor: pointer;
+
+  padding: 5px;
+
+  line-height: 1;
+}
+
+.mobile-menu-button:hover {
+  background: #e5f2eb;
+}
+
+
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  /* =======================================================
+     HEADER
+     ======================================================= */
+
+  .header {
+    width: 100%;
+
+    min-height: 70px;
+
+    padding: 9px 18px;
+
+    display: flex;
+    align-items: center;
+
+    direction: rtl;
+
+    gap: 0;
+
+    position: relative;
+
+    overflow: visible;
+  }
+
+
+  /* =======================================================
+     LOGO
+     ======================================================= */
+
+  .logo {
+    order: 1;
+
+    margin-right: 0;
+    margin-left: auto;
+
+    flex-shrink: 0;
+  }
+
+  .logo img {
+    width: 145px;
+  }
+
+
+  /* =======================================================
+     MOBILE NAV
+     ======================================================= */
+
+  .nav {
+    display: none;
+
+    position: absolute;
+
+    top: 100%;
+
+    left: 0;
+    right: auto;
+
+    width: 280px;
+
+    max-width: 85vw;
+
+    margin: 0;
+
+    padding: 15px;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 4px;
+
+    background: #ffffff;
+
+    border: 1px solid #dcebe4;
+
+    border-top: none;
+
+    border-radius: 0 0 14px 0;
+
+    box-shadow:
+      8px 12px 30px rgba(40, 80, 65, 0.12);
+
+    z-index: 6000;
+
+    direction: rtl;
+  }
+
+  .nav.nav-open {
+    display: flex;
+  }
+
+  .nav > a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+  }
+
+  .nav > a:hover {
+    background: #eef7f2;
+  }
+
+  .nav > a.active::after {
+    display: none;
+  }
+
+
+  /* =======================================================
+     HEADER ANCHOR LINKS
+     ======================================================= */
+
+  .header-anchor-link {
+    justify-content: flex-start;
+
+    padding: 12px 14px;
+  }
+
+
+  /* =======================================================
+     SEARCH
+     ======================================================= */
+
+  .search-wrapper {
+    order: 2;
+
+    margin: 0 12px 0 0;
+
+    flex-shrink: 0;
+
+    position: relative;
+  }
+
+  .search-text {
+    display: none;
+  }
+
+  .search-button {
+    width: 38px !important;
+    height: 38px !important;
+
+    border-radius: 50%;
+
+    background: transparent !important;
+  }
+
+  .search-button-icon {
+    font-size: 19px;
+  }
+
+  .search-container {
+    position: fixed;
+
+    top: 80px;
+
+    left: 12px;
+    right: auto;
+
+    width: min(300px, calc(100vw - 24px));
+
+    max-width: calc(100vw - 24px);
+
+    padding: 12px;
+
+    background: #ffffff;
+
+    border: 1px solid #dcebe4;
+
+    border-radius: 14px;
+
+    box-shadow:
+      0 10px 30px rgba(40, 80, 65, 0.12);
+
+    z-index: 5000;
+  }
+
+
+  /* =======================================================
+     MOBILE MENU BUTTON
+     ======================================================= */
+
+  .mobile-menu-button {
+    display: block;
+
+    order: 3;
+
+    margin: 0;
+
+    flex-shrink: 0;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .logo img {
+    width: 130px;
+  }
+
+  .header {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .search-wrapper {
+    margin-right: 8px;
+  }
+}

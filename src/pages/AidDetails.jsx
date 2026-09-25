@@ -1,802 +1,617 @@
-import { useEffect, useState } from 'react'
-import {
-  useParams,
-  Link,
-} from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
+import { organizations } from '../data/organizations'
 
+import UsefulServices from '../components/UsefulServices'
+
+// AidDetails.jsx
+import '../styles/AidDetails.css'
 
 function AidDetails() {
-
-  const { slug } =
-    useParams()
-
-
-  const [news, setNews] =
-    useState([])
-
-  const [newsLoading, setNewsLoading] =
-    useState(false)
-
-  const [newsError, setNewsError] =
-    useState(false)
-
-
-  /*
-   * =====================================================
-   * بيانات الجهات
-   * =====================================================
-   */
-
-  const aids = {
-
-    unrwa: {
-      name:
-        'وكالة الأونروا',
-
-      status:
-        'الخدمات متاحة حسب البرنامج',
-
-      logo:
-        '/images/logos/unrwa.svg',
-
-      description:
-        'وكالة الأمم المتحدة لإغاثة وتشغيل لاجئي فلسطين، وتقدم مجموعة من الخدمات والبرامج الإنسانية وفق البرامج والأهلية المعتمدة.',
-
-      officialLink:
-        'https://gazaaid.unrwa.org/Login/Index',
-
-      website:
-        'https://www.unrwa.org/',
-    },
-
-
-    mosd: {
-      name:
-        'وزارة التنمية الاجتماعية الفلسطينية',
-
-      status:
-        'بوابة المساعدات الاجتماعية',
-
-      description:
-        'خدمات ومساعدات اجتماعية وغذائية وطارئة للأسر والفئات المستحقة وفق المعايير والبرامج المعتمدة.',
-
-      officialLink:
-        'https://aid.mosd.gov.ps/',
-    },
-
-
-    prcs: {
-      name:
-        'جمعية الهلال الأحمر الفلسطيني',
-
-      status:
-        'خدمات ومساعدات إنسانية',
-
-      description:
-        'خدمات ومساعدات إنسانية وإغاثية وصحية في فلسطين.',
-
-      officialLink:
-        'https://www.palestinercs.org/ar',
-    },
-
-
-    blda: {
-      name:
-        'جمعية تطوير بيت لاهيا',
-
-      status:
-        'برامج إغاثية وتنموية',
-
-      description:
-        'جمعية خيرية غير ربحية تقدم برامج تنموية وتدخلات إغاثية في أوقات الطوارئ والأزمات.',
-
-      officialLink:
-        'https://blda.ps/ar/',
-    },
-
-
-    unicef: {
-      name:
-        'اليونيسف - دولة فلسطين',
-
-      status:
-        'برامج إنسانية ودعم للأطفال',
-
-      description:
-        'برامج إنسانية تشمل المياه والصحة والتغذية والتعليم وحماية الأطفال والدعم النقدي وفق البرامج والفئات المستهدفة.',
-
-      officialLink:
-        'https://www.unicef.org/sop/',
-    },
-
-
-    wfp: {
-      name:
-        'برنامج الأغذية العالمي',
-
-      status:
-        'مساعدات غذائية ونقدية',
-
-      description:
-        'يقدم مساعدات غذائية ونقدية وخدمات تغذية ودعمًا لسبل العيش للأسر المتضررة.',
-
-      officialLink:
-        'https://www.wfp.org/emergencies/palestine-emergency',
-    },
-
-  }
-
-
-  const aid =
-    aids[slug]
-
-
-  /*
-   * =====================================================
-   * جلب الأخبار من المتقدمون
-   * =====================================================
-   */
-
-  useEffect(() => {
-
-    if (!slug) {
-      return
-    }
-
-
-    let cancelled =
-      false
-
-
-    async function loadNews() {
-
-      setNewsLoading(true)
-
-      setNewsError(false)
-
-
-      try {
-
-        const response =
-          await fetch(
-            `/api/news/${slug}`
-          )
-
-
-        if (!response.ok) {
-          throw new Error(
-            `Request failed with status ${response.status}`
-          )
-        }
-
-
-        const data =
-          await response.json()
-
-
-        if (
-          !cancelled &&
-          data.success &&
-          Array.isArray(
-            data.news
-          )
-        ) {
-
-          setNews(
-            data.news
-          )
-
-        } else if (
-          !cancelled
-        ) {
-
-          setNews([])
-
-          setNewsError(
-            true
-          )
-        }
-
-      } catch (error) {
-
-        console.error(
-          'News frontend error:',
-          error
-        )
-
-
-        if (
-          !cancelled
-        ) {
-
-          setNews([])
-
-          setNewsError(
-            true
-          )
-        }
-
-      } finally {
-
-        if (
-          !cancelled
-        ) {
-
-          setNewsLoading(
-            false
-          )
-        }
-      }
-    }
-
-
-    loadNews()
-
-
-    return () => {
-      cancelled = true
-    }
-
-  }, [slug])
-
-
-  /*
-   * =====================================================
-   * تنسيق التاريخ
-   * =====================================================
-   */
-
-  function formatDate(
-    dateString
-  ) {
-
-    if (!dateString) {
-      return ''
-    }
-
-
-    /*
-     * إذا كان التاريخ بصيغة ISO
-     */
-
-    const parsedDate =
-      new Date(
-        dateString
-      )
-
-
-    if (
-      !Number.isNaN(
-        parsedDate.getTime()
-      )
-    ) {
-
-      return new Intl.DateTimeFormat(
-        'ar',
-        {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-        }
-      ).format(
-        parsedDate
-      )
-    }
-
-
-    return dateString
-  }
-
-
-  /*
-   * =====================================================
-   * الجهة غير موجودة
-   * =====================================================
-   */
-
-  if (!aid) {
+  const { slug } = useParams()
+
+  const aid = organizations.find((organization) => {
+    const sections = Array.isArray(organization.sections)
+      ? organization.sections
+      : []
 
     return (
+      organization.slug === slug &&
+      sections.includes('aids')
+    )
+  })
 
-      <main
-        className="aid-details-page"
-      >
+  const mostRead = [
+    {
+      id: 1,
+      title: 'أهم روابط المساعدات المتاحة للأسر',
+      category: 'مساعدات',
+      link: '/aids',
+    },
+    {
+      id: 2,
+      title: 'روابط تسجيل الأيتام والبرامج المتاحة',
+      category: 'أيتام',
+      link: '/orphans',
+    },
+    {
+      id: 3,
+      title: 'دليل الخدمات والمساعدات في غزة',
+      category: 'خدمات',
+      link: '/aids',
+    },
+    {
+      id: 4,
+      title: 'خدمات وروابط قد تهمك',
+      category: 'خدمات',
+      link: '/',
+    },
+  ]
 
-        <section
-          className="aid-not-found"
-        >
-
-          <div
-            className="aid-not-found-icon"
-          >
-            🔎
+  if (!aid) {
+    return (
+      <main className="aid-details-page">
+        <section className="aid-not-found">
+          <div className="aid-not-found-icon">
+            🔍
           </div>
 
-
-          <h1>
-            الجهة غير موجودة
-          </h1>
-
+          <h2>الجهة غير موجودة</h2>
 
           <p>
-            يبدو أن الرابط الذي حاولت الوصول إليه
-            غير متوفر حاليًا.
+            عذرًا، لم نتمكن من العثور على جهة
+            المساعدات المطلوبة.
           </p>
-
 
           <Link
             to="/aids"
             className="aid-back-button"
           >
-            العودة إلى المساعدات
-            <span>
-              ←
-            </span>
+            ← العودة إلى المساعدات
           </Link>
-
         </section>
-
       </main>
-
     )
   }
 
+  const shareUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : ''
+
+  const shareTitle = `المساعدات - ${aid.name}`
+
+  const whatsappShare =
+    `https://wa.me/?text=${encodeURIComponent(
+      `${shareTitle}\n${shareUrl}`
+    )}`
+
+  const facebookShare =
+    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+      shareUrl
+    )}`
+
+  const telegramShare =
+    `https://t.me/share/url?url=${encodeURIComponent(
+      shareUrl
+    )}&text=${encodeURIComponent(
+      shareTitle
+    )}`
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl)
+      alert('تم نسخ رابط الصفحة')
+    } catch {
+      alert(
+        'تعذر نسخ الرابط، يمكنك نسخه من شريط العنوان'
+      )
+    }
+  }
 
   return (
+    <main className="aid-details-page">
 
-    <main
-      className="aid-details-page"
-    >
+      {/* =================================================
+          إعلان علوي
+          ================================================= */}
 
+      <div className="ad-placeholder aid-top-ad">
+        <span>مساحة إعلانية</span>
+      </div>
 
-      {/* =====================================================
-          الإعلان العلوي
-      ===================================================== */}
+      {/* =================================================
+          التخطيط الرئيسي
+          ================================================= */}
 
-      <section
-        className="ad-placeholder aid-top-ad"
-        aria-label="مساحة إعلانية"
-      >
+      <div className="aid-details-layout">
 
-        <span>
-          مساحة إعلانية
-        </span>
+        {/* =================================================
+            المحتوى الرئيسي
+            ================================================= */}
 
-      </section>
+        <div className="aid-main-content">
 
-
-      {/* =====================================================
-          معلومات الجهة
-      ===================================================== */}
-
-      <section
-        className="aid-details-header"
-      >
-
-        <Link
-          to="/aids"
-          className="aid-back-link"
-        >
-          → العودة إلى المساعدات
-        </Link>
-
-
-        <div
-          className="aid-details-card"
-        >
-
-          <div
-            className="aid-details-logo"
+          <Link
+            to="/aids"
+            className="aid-back-link"
           >
+            ← العودة إلى المساعدات
+          </Link>
 
-            {aid.logo ? (
+          {/* معلومات الجهة */}
 
-              <img
-                src={aid.logo}
-                alt={`شعار ${aid.name}`}
-              />
+          <section className="aid-details-header">
 
-            ) : (
+            <div className="aid-details-card">
 
-              <span>
-                🤝
-              </span>
+              <div className="aid-details-logo-wrapper">
 
-            )}
+                {aid.logo ? (
+                  <img
+                    src={aid.logo}
+                    alt={`شعار ${aid.name}`}
+                    className="aid-details-logo"
+                  />
+                ) : (
+                  <div className="aid-details-logo-placeholder">
+                    🤝
+                  </div>
+                )}
 
-          </div>
-
-
-          <div
-            className="aid-details-content"
-          >
-
-            <span
-              className="aid-details-status"
-            >
-              🟢 {aid.status}
-            </span>
-
-
-            <h1>
-              {aid.name}
-            </h1>
-
-
-            <p>
-              {aid.description}
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          الأخبار
-      ===================================================== */}
-
-      <section
-        className="aid-news-section"
-      >
-
-        <div
-          className="aid-section-heading"
-        >
-
-          <span>
-            📰
-          </span>
-
-
-          <div>
-
-            <h2>
-              آخر الأخبار والتنويهات
-            </h2>
-
-
-            <p>
-              أحدث المعلومات والأخبار المتعلقة بالجهة.
-            </p>
-
-          </div>
-
-        </div>
-
-
-        {/* تحميل */}
-
-        {newsLoading && (
-
-          <div
-            className="aid-news-placeholder"
-          >
-
-            <div
-              className="news-placeholder-icon"
-            >
-              ⏳
-            </div>
-
-
-            <h3>
-              جاري تحميل الأخبار...
-            </h3>
-
-
-            <p>
-              نبحث عن آخر الأخبار والتنويهات.
-            </p>
-
-          </div>
-
-        )}
-
-
-        {/* خطأ */}
-
-        {!newsLoading &&
-          newsError && (
-
-            <div
-              className="aid-news-placeholder"
-            >
-
-              <div
-                className="news-placeholder-icon"
-              >
-                📰
               </div>
 
+              <div className="aid-details-content">
 
-              <h3>
-                تعذر تحميل الأخبار حاليًا
-              </h3>
+                {aid.status && (
+                  <span className="aid-details-status">
+                    <span className="aid-status-dot"></span>
+                    {aid.status}
+                  </span>
+                )}
 
+                <h1>{aid.name}</h1>
+
+                {aid.description && (
+                  <p>{aid.description}</p>
+                )}
+
+              </div>
+
+            </div>
+
+          </section>
+
+          {/* إعلان وسط الصفحة */}
+
+          <div className="ad-placeholder aid-middle-ad">
+            <span>مساحة إعلانية</span>
+          </div>
+
+          {/* =================================================
+              الخدمة الرسمية
+              ================================================= */}
+
+          <section className="aid-services-section">
+
+            <div className="aid-section-heading">
+
+              <span className="section-label">
+                الخدمة الرسمية
+              </span>
+
+              <h2>
+                الوصول إلى المساعدة
+              </h2>
+
+            </div>
+
+            <div className="aid-service-box">
+
+              <div className="aid-service-icon">
+                🌐
+              </div>
+
+              <div className="aid-service-content">
+
+                <h3>
+                  الوصول إلى خدمة {aid.name}
+                </h3>
+
+                <p>
+                  يمكنك استخدام الرابط الرسمي أدناه
+                  للوصول إلى الخدمة أو التسجيل أو
+                  المعلومات المتعلقة بالمساعدات التي
+                  تقدمها الجهة.
+                </p>
+
+                {aid.notes && (
+                  <div className="aid-service-note">
+
+                    <strong>
+                      ملاحظة:
+                    </strong>
+
+                    <span>
+                      {aid.notes}
+                    </span>
+
+                  </div>
+                )}
+
+                {/* =================================================
+                    خدمات قد تهمك
+                    ================================================= */}
+
+                <UsefulServices currentSection="aids" />
+
+                {/* =================================================
+                    الرابط الرسمي للخدمة
+                    ================================================= */}
+
+                {aid.registrationUrl ? (
+
+                  <a
+                    href={aid.registrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="aid-official-button"
+                  >
+                    فتح رابط الخدمة
+                    <span>←</span>
+                  </a>
+
+                ) : (
+
+                  <div className="aid-no-registration">
+                    لا يوجد رابط خدمة مباشر متاح حاليًا.
+                  </div>
+
+                )}
+
+              </div>
+
+            </div>
+
+          </section>
+
+          {/* =================================================
+              قنوات التواصل
+              ================================================= */}
+
+          {aid.contact && (
+            <section className="aid-contact-section">
+
+              <div className="aid-section-heading">
+
+                <span className="section-label">
+                  التواصل
+                </span>
+
+                <h2>
+                  قنوات التواصل
+                </h2>
+
+              </div>
+
+              <div className="aid-contact-card">
+
+                {aid.contact.phone && (
+                  <a
+                    href={`tel:${aid.contact.phone}`}
+                    className="aid-contact-item"
+                  >
+                    <span className="aid-contact-icon">
+                      ☎️
+                    </span>
+
+                    <span>
+                      <strong>الهاتف</strong>
+
+                      <small>
+                        {aid.contact.phone}
+                      </small>
+                    </span>
+                  </a>
+                )}
+
+                {aid.contact.whatsapp && (
+                  <a
+                    href={aid.contact.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="aid-contact-item"
+                  >
+                    <span className="aid-contact-icon">
+                      💬
+                    </span>
+
+                    <span>
+                      <strong>واتساب</strong>
+
+                      <small>
+                        التواصل عبر واتساب
+                      </small>
+                    </span>
+                  </a>
+                )}
+
+                {aid.contact.email && (
+                  <a
+                    href={`mailto:${aid.contact.email}`}
+                    className="aid-contact-item"
+                  >
+                    <span className="aid-contact-icon">
+                      ✉️
+                    </span>
+
+                    <span>
+                      <strong>
+                        البريد الإلكتروني
+                      </strong>
+
+                      <small>
+                        {aid.contact.email}
+                      </small>
+                    </span>
+                  </a>
+                )}
+
+              </div>
+
+            </section>
+          )}
+
+          {/* =================================================
+              الموقع الرسمي
+              ================================================= */}
+
+          {aid.website && (
+            <section className="aid-official-section">
+
+              <div className="aid-section-heading">
+
+                <span className="section-label">
+                  المصدر الرسمي
+                </span>
+
+                <h2>
+                  الموقع الرسمي للجهة
+                </h2>
+
+              </div>
+
+              <div className="aid-official-card">
+
+                <div className="aid-official-icon">
+                  🏛️
+                </div>
+
+                <div className="aid-official-content">
+
+                  <h3>
+                    {aid.name}
+                  </h3>
+
+                  <p>
+                    يمكنك الرجوع إلى الموقع الرسمي
+                    للحصول على أحدث المعلومات والتحديثات
+                    الخاصة بالجهة وبرامجها.
+                  </p>
+
+                </div>
+
+                <a
+                  href={aid.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="aid-website-button"
+                >
+                  زيارة الموقع الرسمي
+                  <span>↗</span>
+                </a>
+
+              </div>
+
+            </section>
+          )}
+
+          {/* =================================================
+              التنويه
+              ================================================= */}
+
+          <section className="aid-notice">
+
+            <div className="aid-notice-icon">
+              ℹ️
+            </div>
+
+            <div>
+
+              <strong>
+                تنويه مهم
+              </strong>
 
               <p>
-                يمكنك الوصول إلى المعلومات الرسمية
-                من خلال الموقع الرسمي للجهة.
+                مستقر اليتيم هو دليل للمعلومات والروابط فقط،
+                ولا يمثل الجهة المذكورة ولا يتولى تقديم
+                المساعدة نيابةً عنها، ولا يضمن قبول أي طلب
+                أو الاستفادة من أي خدمة. يرجى مراجعة الجهة
+                الرسمية لمعرفة الشروط والتفاصيل المحدثة.
               </p>
 
+            </div>
+
+          </section>
+
+        </div>
+
+        {/* =================================================
+            Sidebar
+            ================================================= */}
+
+        <aside className="aid-sidebar">
+
+          {/* إعلان */}
+
+          <div className="sidebar-ad-wrapper">
+
+            <div className="sidebar-block-title">
+              إعلان
+            </div>
+
+            <div className="ad-placeholder sidebar-ad">
+              <span>مساحة إعلانية</span>
+            </div>
+
+          </div>
+
+          {/* مشاركة */}
+
+          <section className="sidebar-card share-card">
+
+            <div className="sidebar-card-heading">
+
+              <span className="sidebar-card-icon">
+                ↗
+              </span>
+
+              <div>
+
+                <span>
+                  شارك الصفحة
+                </span>
+
+                <h3>
+                  مشاركة الرابط
+                </h3>
+
+              </div>
+
+            </div>
+
+            <p className="share-description">
+              ساعد غيرك في الوصول إلى معلومات
+              المساعدة ومشاركة الرابط مع من يحتاجه.
+            </p>
+
+            <div className="share-buttons">
 
               <a
-                href={
-                  aid.officialLink
-                }
+                href={whatsappShare}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="aid-official-button"
+                className="share-button whatsapp"
               >
-                زيارة الموقع الرسمي
-                <span>
-                  ↗
-                </span>
+                <span>💬</span>
+                واتساب
+              </a>
+
+              <a
+                href={facebookShare}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="share-button facebook"
+              >
+                <span>f</span>
+                فيسبوك
+              </a>
+
+              <a
+                href={telegramShare}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="share-button telegram"
+              >
+                <span>➤</span>
+                تيليجرام
               </a>
 
             </div>
 
-          )}
-
-
-        {/* لا توجد أخبار */}
-
-        {!newsLoading &&
-          !newsError &&
-          news.length === 0 && (
-
-            <div
-              className="aid-news-placeholder"
+            <button
+              type="button"
+              onClick={copyLink}
+              className="copy-link-button"
             >
+              🔗 نسخ رابط الصفحة
+            </button>
 
-              <div
-                className="news-placeholder-icon"
-              >
-                📰
+          </section>
+
+          {/* =================================================
+              الأكثر قراءة
+              ================================================= */}
+
+          <section className="sidebar-card most-read-card">
+
+            <div className="sidebar-card-heading">
+
+              <span className="sidebar-card-icon">
+                🔥
+              </span>
+
+              <div>
+
+                <span>
+                  الأكثر قراءة
+                </span>
+
+                <h3>
+                  الأكثر قراءة
+                </h3>
+
               </div>
 
+            </div>
 
-              <h3>
-                لا توجد أخبار متاحة حاليًا
-              </h3>
+            <div className="most-read-list">
 
+              {mostRead.map((item, index) => (
 
-              <p>
-                سنعرض هنا آخر الأخبار والتنويهات
-                عند توفرها.
-              </p>
+                <Link
+                  key={item.id}
+                  to={item.link}
+                  className="most-read-item"
+                >
+
+                  <span className="most-read-number">
+                    {index + 1}
+                  </span>
+
+                  <div className="most-read-content">
+
+                    <span className="most-read-category">
+                      {item.category}
+                    </span>
+
+                    <h4>
+                      {item.title}
+                    </h4>
+
+                  </div>
+
+                </Link>
+
+              ))}
 
             </div>
 
-          )}
+          </section>
 
+          {/* إعلان إضافي */}
 
-        {/* =====================================================
-            بطاقات الأخبار
-        ===================================================== */}
-
-        {!newsLoading &&
-          !newsError &&
-          news.length > 0 && (
-
-            <div
-              className="aid-news-grid"
-            >
-
-              {news.map(
-                (
-                  item,
-                  index
-                ) => (
-
-                  <article
-                    className="aid-news-card"
-                    key={
-                      `${item.url}-${index}`
-                    }
-                  >
-
-                    {item.image && (
-
-                      <div
-                        className="aid-news-image"
-                      >
-
-                        <img
-                          src={
-                            item.image
-                          }
-                          alt=""
-                          loading="lazy"
-                        />
-
-                      </div>
-
-                    )}
-
-
-                    <div
-                      className="aid-news-content"
-                    >
-
-                      {item.category && (
-
-                        <span
-                          className="aid-news-category"
-                        >
-                          {item.category}
-                        </span>
-
-                      )}
-
-
-                      <h3>
-                        {item.title}
-                      </h3>
-
-
-                      {item.summary && (
-
-                        <p>
-                          {item.summary}
-                        </p>
-
-                      )}
-
-
-                      {item.date && (
-
-                        <time>
-                          📅 {formatDate(
-                            item.date
-                          )}
-                        </time>
-
-                      )}
-
-
-                      <a
-                        href={
-                          item.url
-                        }
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="aid-news-link"
-                      >
-
-                        قراءة الخبر
-                        <span>
-                          ←
-                        </span>
-
-                      </a>
-
-                    </div>
-
-                  </article>
-
-                )
-              )}
-
-            </div>
-
-          )}
-
-      </section>
-
-
-      {/* =====================================================
-          الإعلان داخل الصفحة
-      ===================================================== */}
-
-      <section
-        className="ad-placeholder aid-middle-ad"
-        aria-label="مساحة إعلانية"
-      >
-
-        <span>
-          مساحة إعلانية
-        </span>
-
-      </section>
-
-
-      {/* =====================================================
-          الخدمات والروابط
-      ===================================================== */}
-
-      <section
-        className="aid-services-section"
-      >
-
-        <div
-          className="aid-section-heading"
-        >
-
-          <span>
-            🔗
-          </span>
-
-
-          <div>
-
-            <h2>
-              الخدمات والروابط المهمة
-            </h2>
-
-
-            <p>
-              روابط مباشرة للوصول إلى خدمات الجهة.
-            </p>
-
+          <div className="ad-placeholder sidebar-ad sidebar-bottom-ad">
+            <span>
+              مساحة إعلانية
+            </span>
           </div>
 
-        </div>
+        </aside>
 
-
-        <div
-          className="aid-service-box"
-        >
-
-          <h3>
-            الموقع والخدمة الرسمية
-          </h3>
-
-
-          <p>
-            للحصول على المعلومات الرسمية أو تقديم
-            الطلبات، استخدم الرابط الرسمي للجهة.
-          </p>
-
-
-          <a
-            href={
-              aid.officialLink
-            }
-            target="_blank"
-            rel="noopener noreferrer"
-            className="aid-official-button"
-          >
-            الدخول إلى الموقع الرسمي
-            <span>
-              ↗
-            </span>
-          </a>
-
-        </div>
-
-      </section>
-
-
-      {/* =====================================================
-          تنبيه
-      ===================================================== */}
-
-      <section
-        className="aid-notice"
-      >
-
-        <span>
-          ℹ️
-        </span>
-
-
-        <p>
-          مستقر اليتيم هو دليل للمعلومات والروابط،
-          ولا يمثل الجهة المذكورة ولا يضمن قبول أي طلب.
-          يرجى دائمًا الرجوع إلى المصدر الرسمي للحصول
-          على أحدث المعلومات والشروط.
-        </p>
-
-      </section>
+      </div>
 
     </main>
-
   )
 }
-
 
 export default AidDetails

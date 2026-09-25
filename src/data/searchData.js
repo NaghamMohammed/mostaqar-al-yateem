@@ -1,85 +1,70 @@
-const searchData = [
- {
-  id: 1,
-  name: 'وكالة الأونروا',
-  status: 'الخدمات متاحة حسب البرنامج',
-  description:
-    'خدمات وبرامج إنسانية للاجئي فلسطين، تشمل مجموعة من المساعدات والخدمات وفق الأهلية والبرنامج.',
-  logo: '/images/logos/unrwa.svg',
-  link: 'https://gazaaid.unrwa.org/Login/Index',
-},
+import { organizations } from './organizations'
 
-  {
-    id: 2,
-    name: 'وزارة التنمية الاجتماعية الفلسطينية',
-    category: 'المساعدات',
-    description:
-      'خدمات ومساعدات اجتماعية وغذائية وطارئة للأسر والفئات المستحقة.',
-    link: '/aids',
-  },
+const searchData = organizations.map((organization) => {
 
-  {
-    id: 3,
-    name: 'جمعية الهلال الأحمر الفلسطيني',
-    category: 'المساعدات',
-    description:
-      'خدمات ومساعدات إنسانية وإغاثية وصحية في فلسطين.',
-    link: '/aids',
-  },
+  const sections = Array.isArray(organization.sections)
+    ? organization.sections
+    : organization.category
+      ? [organization.category]
+      : []
 
-  {
-    id: 4,
-    name: 'جمعية تطوير بيت لاهيا',
-    category: 'المساعدات',
-    description:
-      'برامج تنموية وتدخلات إغاثية في أوقات الطوارئ والأزمات.',
-    link: '/aids',
-  },
+  const isOrphan = sections.includes('orphans')
+  const isAid = sections.includes('aids')
 
-  {
-    id: 5,
-    name: 'اليونيسف - دولة فلسطين',
-    category: 'المساعدات',
-    description:
-      'برامج إنسانية تشمل المياه والصحة والتغذية والتعليم وحماية الأطفال.',
-    link: '/aids',
-  },
+  let category = 'خدمات'
 
-  {
-    id: 6,
-    name: 'برنامج الأغذية العالمي',
-    category: 'المساعدات',
-    description:
-      'مساعدات غذائية ونقدية وخدمات تغذية ودعم للأسر المتضررة.',
-    link: '/aids',
-  },
+  if (isOrphan && isAid) {
+    category = 'الأيتام والمساعدات'
+  } else if (isOrphan) {
+    category = 'تسجيل الأيتام'
+  } else if (isAid) {
+    category = 'المساعدات'
+  }
 
-  {
-    id: 7,
-    name: 'وزارة التنمية الاجتماعية الفلسطينية',
-    category: 'تسجيل الأيتام',
-    description:
-      'خدمات حماية ورعاية للأيتام وتحويل الحالات إلى المؤسسات والمراكز الشريكة.',
-    link: '/orphans',
-  },
+  return {
+    id: organization.id,
 
-  {
-    id: 8,
-    name: 'برنامج أمل المستقبل',
-    category: 'تسجيل الأيتام',
-    description:
-      'برنامج يهدف إلى دعم الأيتام من خلال الكفالات والرعاية والإيواء والمشاريع التنموية.',
-    link: '/orphans',
-  },
+    name: organization.name,
 
-  {
-    id: 9,
-    name: 'جمعية دار اليتيم الفلسطيني',
-    category: 'تسجيل الأيتام',
+    category,
+
+    serviceType:
+      organization.serviceType || '',
+
+    status:
+      organization.status || '',
+
     description:
-      'برامج كفالة ورعاية ومساعدات للأيتام والأسر المحتاجة.',
-    link: '/orphans',
-  },
-]
+      organization.description || '',
+
+    notes:
+      typeof organization.notes === 'string'
+        ? organization.notes
+        : '',
+
+    logo:
+      organization.logo || '',
+
+    link:
+      isOrphan
+        ? `/orphans/${organization.slug}`
+        : isAid
+          ? `/aids/${organization.slug}`
+          : '#',
+
+    registrationUrl:
+      organization.registrationUrl || '',
+
+    website:
+      organization.website || '',
+
+    keywords:
+      Array.isArray(organization.keywords)
+        ? organization.keywords.join(' ')
+        : organization.keywords || '',
+
+    sections,
+  }
+})
 
 export default searchData

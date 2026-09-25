@@ -1,0 +1,95 @@
+/* =========================================================
+   مستقر اليتيم
+   Scroll Reveal
+   حركة ظهور عند الوصول للعنصر أثناء التمرير
+   ========================================================= */
+
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+.scroll-reveal {
+  opacity: 0;
+
+  transform: translate3d(0, 24px, 0);
+
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+
+/* =========================================================
+   FROM RIGHT
+   ========================================================= */
+
+.scroll-reveal-right {
+  transform: translate3d(35px, 0, 0);
+}
+
+
+/* =========================================================
+   FROM LEFT
+   ========================================================= */
+
+.scroll-reveal-left {
+  transform: translate3d(-35px, 0, 0);
+}
+
+
+/* =========================================================
+   VISIBLE
+   ========================================================= */
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+
+  transform: translate3d(0, 0, 0);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .scroll-reveal {
+    transform: translate3d(0, 18px, 0);
+
+    transition-duration: 0.45s;
+  }
+
+  .scroll-reveal-right {
+    transform: translate3d(22px, 0, 0);
+  }
+
+  .scroll-reveal-left {
+    transform: translate3d(-22px, 0, 0);
+  }
+
+  .scroll-reveal.is-visible {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .scroll-reveal,
+  .scroll-reveal-right,
+  .scroll-reveal-left {
+    opacity: 1;
+
+    transform: none;
+
+    transition: none;
+  }
+}

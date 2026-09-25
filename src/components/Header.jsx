@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import searchData from '../data/searchData'
 import logo from '../assets/logo.png'
+import '../styles/Header.css'
 
 function Header() {
   const [searchOpen, setSearchOpen] = useState(false)
@@ -12,7 +13,10 @@ function Header() {
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (searchRef.current && !searchRef.current.contains(event.target)) {
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(event.target)
+      ) {
         setSearchOpen(false)
         setSearchQuery('')
       }
@@ -21,39 +25,83 @@ function Header() {
     document.addEventListener('mousedown', handleClickOutside)
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener(
+        'mousedown',
+        handleClickOutside
+      )
     }
   }, [])
 
-  const normalizeArabic = (text) => {
-    return text
+  /*
+   * =========================================================
+   * توحيد البحث باللغة العربية
+   * =========================================================
+   */
+
+  const normalizeArabic = (text = '') => {
+    return String(text)
       .toLowerCase()
       .trim()
       .replace(/[ًٌٍَُِْـ]/g, '')
       .replace(/[أإآ]/g, 'ا')
       .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
   }
 
   const normalizedQuery = normalizeArabic(searchQuery)
 
+  /*
+   * =========================================================
+   * نتائج البحث
+   * =========================================================
+   */
+
   const searchResults = normalizedQuery
     ? searchData.filter((item) => {
         const text = normalizeArabic(
-          `${item.name} ${item.category} ${item.description}`
+          [
+            item.name,
+            item.category,
+            item.serviceType,
+            item.status,
+            item.description,
+            item.notes,
+            item.keywords,
+          ]
+            .filter(Boolean)
+            .join(' ')
         )
 
         return text.includes(normalizedQuery)
       })
     : []
 
+  /*
+   * =========================================================
+   * إغلاق القائمة
+   * =========================================================
+   */
+
   const closeMenu = () => {
     setMenuOpen(false)
   }
+
+  /*
+   * =========================================================
+   * إغلاق البحث
+   * =========================================================
+   */
 
   const closeSearch = () => {
     setSearchOpen(false)
     setSearchQuery('')
   }
+
+  /*
+   * =========================================================
+   * فتح / إغلاق البحث
+   * =========================================================
+   */
 
   const handleSearchToggle = () => {
     setSearchOpen((current) => !current)
@@ -66,53 +114,84 @@ function Header() {
   return (
     <header className="header">
 
-      {/* الشعار */}
+      {/* =====================================================
+          الشعار
+          ===================================================== */}
+
       <a
         href="/"
         className="logo"
         onClick={closeMenu}
         aria-label="مستقر اليتيم - الرئيسية"
       >
-        <img src={logo} alt="مستقر اليتيم" />
+        <img
+          src={logo}
+          alt="مستقر اليتيم"
+        />
       </a>
 
-      {/* قائمة الموقع */}
-      <nav className={`nav ${menuOpen ? 'nav-open' : ''}`}>
+
+      {/* =====================================================
+          قائمة الموقع
+          ===================================================== */}
+
+      <nav
+        className={`nav ${menuOpen ? 'nav-open' : ''}`}
+      >
 
         <NavLink
           to="/"
           end
           onClick={closeMenu}
-          className={({ isActive }) => (isActive ? 'active' : '')}
+          className={({ isActive }) =>
+            isActive ? 'active' : ''
+          }
         >
           الرئيسية
         </NavLink>
 
+
         <NavLink
           to="/aids"
           onClick={closeMenu}
-          className={({ isActive }) => (isActive ? 'active' : '')}
+          className={({ isActive }) =>
+            isActive ? 'active' : ''
+          }
         >
           المساعدات
         </NavLink>
 
+
         <NavLink
           to="/orphans"
           onClick={closeMenu}
-          className={({ isActive }) => (isActive ? 'active' : '')}
+          className={({ isActive }) =>
+            isActive ? 'active' : ''
+          }
         >
           تسجيل الأيتام
         </NavLink>
 
+
+        {/* =================================================
+            الوظائف
+            ================================================= */}
+
         <a
-          href="https://ضع-هنا-رابط-موقع-الوظائف.com"
+          href="https://www.jobs.ps/"
           target="_blank"
           rel="noopener noreferrer"
           className="jobs-nav-link"
           onClick={closeMenu}
+          aria-label="وظائف وفرص عمل"
         >
-          فرص العمل والتمكين
+           وظائف وفرص عمل
         </a>
+
+
+        {/* =================================================
+            من نحن
+            ================================================= */}
 
         <a
           href="/#about"
@@ -121,6 +200,11 @@ function Header() {
         >
           من نحن
         </a>
+
+
+        {/* =================================================
+            تواصل معنا
+            ================================================= */}
 
         <a
           href="/#help-section"
@@ -132,8 +216,15 @@ function Header() {
 
       </nav>
 
-      {/* منطقة البحث */}
-      <div className="search-wrapper" ref={searchRef}>
+
+      {/* =====================================================
+          منطقة البحث
+          ===================================================== */}
+
+      <div
+        className="search-wrapper"
+        ref={searchRef}
+      >
 
         <button
           type="button"
@@ -144,9 +235,12 @@ function Header() {
         >
           <span className="search-button-icon">
             🔍
-            <span className="search-text">اضغط للبحث</span>
+            <span className="search-text">
+              اضغط للبحث
+            </span>
           </span>
         </button>
+
 
         {searchOpen && (
           <div className="search-container">
@@ -154,17 +248,22 @@ function Header() {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="ابحث هنا..."
+              onChange={(e) =>
+                setSearchQuery(e.target.value)
+              }
+              placeholder="ابحث عن جهة أو خدمة..."
               autoFocus
-              aria-label="البحث عن جمعية أو جهة"
+              aria-label="البحث عن جمعية أو جهة أو خدمة"
             />
+
 
             {searchQuery && (
               <div className="search-results">
 
                 {searchResults.length > 0 ? (
+
                   searchResults.map((result) => (
+
                     <a
                       key={result.id}
                       href={result.link}
@@ -172,32 +271,59 @@ function Header() {
                       onClick={closeSearch}
                     >
 
+                      {/* الشعار */}
+
                       <div className="search-result-logo">
+
                         {result.logo ? (
-                          <img src={result.logo} alt="" />
+
+                          <img
+                            src={result.logo}
+                            alt=""
+                          />
+
                         ) : (
-                          <span>🏢</span>
+
+                          <span>
+                            🏢
+                          </span>
+
                         )}
+
                       </div>
 
+
+                      {/* اسم الجهة */}
+
                       <div className="search-result-name">
+
                         {result.name}
 
                         <span className="search-result-info">
                           {result.category}
                         </span>
+
                       </div>
 
+
+                      {/* الوصف */}
+
                       <div className="search-result-description">
+
                         {result.description}
+
                       </div>
 
                     </a>
+
                   ))
+
                 ) : (
+
                   <div className="no-search-results">
                     لا توجد نتائج مطابقة
                   </div>
+
                 )}
 
               </div>
@@ -208,12 +334,22 @@ function Header() {
 
       </div>
 
-      {/* زر القائمة في الهاتف */}
+
+      {/* =====================================================
+          زر القائمة في الهاتف
+          ===================================================== */}
+
       <button
         type="button"
         className="mobile-menu-button"
-        onClick={() => setMenuOpen((current) => !current)}
-        aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+        onClick={() =>
+          setMenuOpen((current) => !current)
+        }
+        aria-label={
+          menuOpen
+            ? 'إغلاق القائمة'
+            : 'فتح القائمة'
+        }
         aria-expanded={menuOpen}
       >
         {menuOpen ? '✕' : '☰'}

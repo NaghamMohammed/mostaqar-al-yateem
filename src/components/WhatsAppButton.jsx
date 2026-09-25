@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import '../styles/WhatsApp.css'
 
 function WhatsAppButton() {
   const [isOpen, setIsOpen] = useState(false)

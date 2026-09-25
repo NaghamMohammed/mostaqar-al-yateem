@@ -1,0 +1,344 @@
+/* =========================================================
+   مستقر اليتيم - Aids.css
+   صفحة المساعدات
+   Desktop + Tablet + Mobile
+   RTL + Responsive
+   ========================================================= */
+
+
+/* =========================================================
+   الصفحة الرئيسية للمساعدات
+   ========================================================= */
+
+.aids-page {
+  width: 100%;
+
+  min-height: 100vh;
+
+  padding: 45px 5% 70px;
+
+  direction: rtl;
+}
+
+.aids-background {
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(220, 240, 230, 0.35),
+      transparent 30%
+    ),
+    #fbfaf5;
+}
+
+
+/* =========================================================
+   رأس الصفحة
+   ========================================================= */
+
+.aids-header {
+  max-width: 850px;
+
+  margin: 0 auto 35px;
+
+  text-align: center;
+}
+
+.aids-header h1 {
+  margin: 0 0 12px;
+
+  color: #245c4b;
+
+  font-size: 32px;
+
+  font-weight: 800;
+}
+
+.aids-header h1 span {
+  display: inline-block;
+
+  margin-right: 8px;
+
+  font-size: 25px;
+}
+
+.aids-header p {
+  margin: 0;
+
+  color: #6f887d;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   بطاقات المساعدات
+   ========================================================= */
+
+.aids-list {
+  width: min(1120px, 100%);
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+}
+
+.aid-card {
+  min-width: 0;
+
+  min-height: 290px;
+
+  padding: 28px 24px 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e1eee7;
+
+  border-radius: 20px;
+
+  color: #315b4d;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 5px 20px rgba(40, 80, 65, 0.06);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.aid-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #c6ded2;
+
+  box-shadow:
+    0 14px 32px rgba(40, 80, 65, 0.12);
+}
+
+.aid-card:active {
+  transform: translateY(-2px);
+}
+
+.aid-card:focus-visible {
+  outline: 2px solid #1d8060;
+
+  outline-offset: 4px;
+}
+
+
+/* =========================================================
+   شعار الجهة
+   ========================================================= */
+
+.aid-logo {
+  width: 72px;
+  height: 72px;
+
+  margin-bottom: 18px;
+
+  object-fit: contain;
+
+  display: block;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   الأيقونة البديلة
+   ========================================================= */
+
+.aid-icon {
+  width: 72px;
+  height: 72px;
+
+  margin-bottom: 18px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 18px;
+
+  background: #eef7f2;
+
+  font-size: 32px;
+}
+
+
+/* =========================================================
+   اسم الجهة
+   ========================================================= */
+
+.aid-card h2 {
+  margin: 0 0 10px;
+
+  color: #245c4b;
+
+  font-size: 19px;
+
+  font-weight: 800;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   حالة المساعدة
+   ========================================================= */
+
+.aid-status {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 13px;
+
+  padding: 6px 11px;
+
+  border-radius: 999px;
+
+  background: #eef7f2;
+
+  color: #4d7666;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   وصف المساعدة
+   ========================================================= */
+
+.aid-card p {
+  width: 100%;
+
+  margin: 0;
+
+  color: #71877d;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   رابط / إجراء البطاقة
+   ========================================================= */
+
+.card-action {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-top: auto;
+
+  padding-top: 18px;
+
+  color: #1d8060;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  transition: color 0.2s ease;
+}
+
+.aid-card:hover .card-action {
+  color: #155f48;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .aids-list {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================================
+   TABLET / MOBILE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .aids-page {
+    padding: 35px 5% 55px;
+  }
+
+  .aids-header {
+    margin-bottom: 28px;
+  }
+
+  .aids-header h1 {
+    font-size: 27px;
+  }
+
+  .aids-header p {
+    font-size: 14px;
+  }
+}
+
+
+/* =========================================================
+   PHONE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .aids-list {
+    width: 100%;
+
+    grid-template-columns: 1fr;
+
+    gap: 17px;
+  }
+
+  .aid-card {
+    min-height: auto;
+
+    padding: 24px 20px 22px;
+  }
+
+  .aid-logo,
+  .aid-icon {
+    width: 65px;
+    height: 65px;
+  }
+
+  .aid-card h2 {
+    font-size: 18px;
+  }
+}

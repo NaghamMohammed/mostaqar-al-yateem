@@ -1,0 +1,1457 @@
+/* =========================================================
+   مستقر اليتيم
+   Aid Details
+   Desktop + Tablet + Mobile
+   ========================================================= */
+
+
+/* =========================================================
+   الصفحة
+   ========================================================= */
+
+.aid-details-page {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 24px 70px;
+  direction: rtl;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   الإعلانات
+   ========================================================= */
+
+.ad-placeholder {
+  width: 100%;
+  min-height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+
+  color: #94a3b8;
+  font-size: 13px;
+
+  box-sizing: border-box;
+}
+
+.aid-top-ad {
+  margin-bottom: 28px;
+}
+
+.aid-middle-ad {
+  margin: 38px 0;
+}
+
+
+/* =========================================================
+   التخطيط
+   ========================================================= */
+
+.aid-details-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    290px;
+
+  gap: 30px;
+
+  align-items: start;
+}
+
+.aid-main-content {
+  min-width: 0;
+}
+
+.aid-sidebar {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 22px;
+}
+
+
+/* =========================================================
+   العودة
+   ========================================================= */
+
+.aid-back-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 17px;
+
+  color: #2563eb;
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.aid-back-link:hover {
+  color: #1d4ed8;
+  transform: translateX(3px);
+}
+
+
+/* =========================================================
+   بطاقة الجهة
+   ========================================================= */
+
+.aid-details-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 26px;
+
+  width: 100%;
+
+  padding: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.06);
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+}
+
+.aid-details-card::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  left: 0;
+
+  height: 4px;
+
+  background: #2563eb;
+}
+
+
+/* =========================================================
+   الشعار
+   ========================================================= */
+
+.aid-details-logo-wrapper {
+  width: 118px;
+  height: 118px;
+
+  flex: 0 0 118px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+
+  overflow: hidden;
+}
+
+.aid-details-logo {
+  width: 82%;
+  height: 82%;
+
+  object-fit: contain;
+}
+
+.aid-details-logo-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #64748b;
+
+  font-size: 36px;
+}
+
+
+/* =========================================================
+   المحتوى
+   ========================================================= */
+
+.aid-details-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.aid-details-content h1 {
+  margin: 9px 0 10px;
+
+  color: #0f172a;
+
+  font-size: 29px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+
+.aid-details-content p {
+  max-width: 760px;
+
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+
+/* =========================================================
+   الحالة
+   ========================================================= */
+
+.aid-details-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 6px 11px;
+
+  border-radius: 999px;
+
+  background: #ecfdf3;
+  color: #15803d;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aid-status-dot {
+  width: 7px;
+  height: 7px;
+
+  display: inline-block;
+
+  background: #22c55e;
+
+  border-radius: 50%;
+}
+
+
+/* =========================================================
+   الأقسام
+   ========================================================= */
+
+.aid-news-section,
+.aid-services-section,
+.aid-contact-section,
+.aid-official-section {
+  margin-top: 38px;
+}
+
+.aid-section-heading {
+  margin-bottom: 15px;
+}
+
+.section-label {
+  display: inline-block;
+
+  margin-bottom: 5px;
+
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.aid-section-heading h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   الأخبار
+   ========================================================= */
+
+.aid-news-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.aid-news-card {
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 15px;
+
+  box-shadow:
+    0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.aid-news-image {
+  width: 100%;
+  height: 190px;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.aid-news-content {
+  padding: 18px;
+}
+
+.aid-news-category {
+  display: inline-block;
+
+  margin-bottom: 7px;
+
+  color: #2563eb;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.aid-news-content h3 {
+  margin: 0 0 8px;
+
+  color: #1e293b;
+
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 800;
+}
+
+.aid-news-content small {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+.aid-news-content p {
+  margin: 0 0 13px;
+
+  color: #64748b;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.aid-news-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: #2563eb;
+
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.aid-news-link:hover {
+  color: #1d4ed8;
+}
+
+
+/* =========================================================
+   لا توجد أخبار
+   ========================================================= */
+
+.aid-news-placeholder {
+  min-height: 190px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+.news-placeholder-icon {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 12px;
+
+  background: #eff6ff;
+
+  border-radius: 15px;
+
+  font-size: 24px;
+}
+
+.aid-news-placeholder h3 {
+  margin: 0 0 6px;
+
+  color: #334155;
+
+  font-size: 16px;
+}
+
+.aid-news-placeholder p {
+  max-width: 480px;
+
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   الخدمة الرسمية
+   ========================================================= */
+
+.aid-service-box {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 18px;
+
+  padding: 24px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 17px;
+
+  box-shadow:
+    0 6px 24px rgba(15, 23, 42, 0.045);
+
+  box-sizing: border-box;
+}
+
+.aid-service-icon {
+  width: 54px;
+  height: 54px;
+
+  flex: 0 0 54px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+
+  border-radius: 14px;
+
+  font-size: 24px;
+}
+
+.aid-service-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.aid-service-content h3 {
+  margin: 0 0 8px;
+
+  color: #111827;
+
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.aid-service-content > p {
+  margin: 0 0 15px;
+
+  color: #64748b;
+
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+
+/* =========================================================
+   ملاحظة الخدمة
+   ========================================================= */
+
+.aid-service-note {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+
+  margin-bottom: 17px;
+  padding: 12px 14px;
+
+  background: #f8fafc;
+
+  border-right: 3px solid #2563eb;
+  border-radius: 9px;
+
+  color: #475569;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.aid-service-note strong {
+  color: #1e293b;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   زر الخدمة
+   ========================================================= */
+
+.aid-official-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 46px;
+
+  padding: 0 22px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  border-radius: 10px;
+
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.aid-official-button:hover {
+  background: #1d4ed8;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 7px 18px rgba(37, 99, 235, 0.2);
+}
+
+.aid-no-registration {
+  padding: 13px 15px;
+
+  background: #f8fafc;
+
+  border-radius: 10px;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   التواصل
+   ========================================================= */
+
+.aid-contact-card {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  padding: 18px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+}
+
+.aid-contact-item {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+
+  padding: 13px;
+
+  background: #f8fafc;
+
+  border: 1px solid #eef2f7;
+  border-radius: 11px;
+
+  color: inherit;
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.aid-contact-item:hover {
+  background: #eff6ff;
+
+  border-color: #bfdbfe;
+
+  transform: translateY(-1px);
+}
+
+.aid-contact-icon {
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border-radius: 10px;
+
+  font-size: 17px;
+}
+
+.aid-contact-item > span:last-child {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.aid-contact-item strong {
+  color: #1e293b;
+
+  font-size: 12px;
+}
+
+.aid-contact-item small {
+  overflow: hidden;
+
+  color: #64748b;
+
+  font-size: 11px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   الموقع الرسمي
+   ========================================================= */
+
+.aid-official-card {
+  display: flex;
+  align-items: center;
+
+  gap: 17px;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+
+  box-sizing: border-box;
+}
+
+.aid-official-icon {
+  width: 50px;
+  height: 50px;
+
+  flex: 0 0 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+
+  border-radius: 13px;
+
+  font-size: 22px;
+}
+
+.aid-official-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.aid-official-content h3 {
+  margin: 0 0 4px;
+
+  color: #1e293b;
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.aid-official-content p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.aid-website-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 42px;
+
+  padding: 0 16px;
+
+  background: #eff6ff;
+  color: #2563eb;
+
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.aid-website-button:hover {
+  background: #dbeafe;
+
+  border-color: #93c5fd;
+}
+
+
+/* =========================================================
+   التنويه
+   ========================================================= */
+
+.aid-notice {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 13px;
+
+  margin-top: 38px;
+  padding: 18px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+
+  box-sizing: border-box;
+}
+
+.aid-notice-icon {
+  width: 30px;
+  height: 30px;
+
+  flex: 0 0 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e2e8f0;
+
+  border-radius: 50%;
+
+  font-size: 15px;
+}
+
+.aid-notice strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #334155;
+
+  font-size: 13px;
+}
+
+.aid-notice p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   Sidebar
+   ========================================================= */
+
+.sidebar-ad-wrapper {
+  width: 100%;
+}
+
+.sidebar-block-title {
+  margin-bottom: 8px;
+
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-align: right;
+}
+
+.sidebar-ad {
+  min-height: 250px;
+
+  background: #f8fafc;
+
+  border-radius: 12px;
+}
+
+
+/* =========================================================
+   Sidebar Cards
+   ========================================================= */
+
+.sidebar-card {
+  padding: 19px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+
+  box-shadow:
+    0 5px 20px rgba(15, 23, 42, 0.04);
+
+  box-sizing: border-box;
+}
+
+.sidebar-card-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  margin-bottom: 15px;
+}
+
+.sidebar-card-icon {
+  width: 40px;
+  height: 40px;
+
+  flex: 0 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+
+  border-radius: 11px;
+
+  color: #2563eb;
+
+  font-size: 18px;
+}
+
+.sidebar-card-heading > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.sidebar-card-heading > div > span {
+  color: #2563eb;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.sidebar-card-heading h3 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   مشاركة
+   ========================================================= */
+
+.share-description {
+  margin: 0 0 15px;
+
+  color: #64748b;
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.share-buttons {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 8px;
+}
+
+.share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 39px;
+
+  border-radius: 8px;
+
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.share-button.whatsapp {
+  background: #ecfdf3;
+  color: #15803d;
+}
+
+.share-button.facebook {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.share-button.telegram {
+  grid-column: 1 / -1;
+
+  background: #f0f9ff;
+  color: #0284c7;
+}
+
+.copy-link-button {
+  width: 100%;
+
+  min-height: 40px;
+
+  margin-top: 9px;
+
+  background: #f8fafc;
+  color: #475569;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.copy-link-button:hover {
+  background: #f1f5f9;
+
+  border-color: #cbd5e1;
+}
+
+
+/* =========================================================
+   الأكثر قراءة
+   ========================================================= */
+
+.most-read-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.most-read-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 13px 0;
+
+  border-bottom: 1px solid #f1f5f9;
+
+  text-decoration: none;
+}
+
+.most-read-item:last-child {
+  border-bottom: none;
+
+  padding-bottom: 0;
+}
+
+.most-read-number {
+  width: 27px;
+  height: 27px;
+
+  flex: 0 0 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+  color: #2563eb;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.most-read-content {
+  min-width: 0;
+}
+
+.most-read-category {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #2563eb;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.most-read-content h4 {
+  margin: 0;
+
+  color: #334155;
+
+  font-size: 12px;
+  line-height: 1.65;
+  font-weight: 700;
+
+  transition: color 0.2s ease;
+}
+
+.most-read-item:hover .most-read-content h4 {
+  color: #2563eb;
+}
+
+.sidebar-bottom-ad {
+  min-height: 180px;
+}
+
+
+/* =========================================================
+   غير موجود
+   ========================================================= */
+
+.aid-not-found {
+  min-height: 55vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 20px;
+
+  text-align: center;
+}
+
+.aid-not-found-icon {
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 18px;
+
+  background: #f8fafc;
+
+  border-radius: 18px;
+
+  font-size: 30px;
+}
+
+.aid-not-found h2 {
+  margin: 0 0 8px;
+
+  color: #0f172a;
+
+  font-size: 24px;
+}
+
+.aid-not-found p {
+  margin: 0 0 22px;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+.aid-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  padding: 0 20px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  border-radius: 9px;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aid-back-button:hover {
+  background: #1d4ed8;
+}
+
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+
+@media (max-width: 950px) {
+
+  .aid-details-layout {
+    grid-template-columns:
+      minmax(0, 1fr)
+      250px;
+
+    gap: 20px;
+  }
+
+  .aid-details-card {
+    padding: 23px;
+  }
+
+  .aid-details-logo-wrapper {
+    width: 100px;
+    height: 100px;
+
+    flex-basis: 100px;
+  }
+
+  .aid-details-content h1 {
+    font-size: 25px;
+  }
+
+  .sidebar-card {
+    padding: 16px;
+  }
+
+  .aid-contact-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   Mobile
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  .aid-details-page {
+    padding: 20px 14px 50px;
+  }
+
+  .aid-details-layout {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+  }
+
+  .aid-main-content {
+    width: 100%;
+  }
+
+  .aid-sidebar {
+    width: 100%;
+
+    margin-top: 30px;
+
+    gap: 18px;
+  }
+
+
+  /* =======================================================
+     رأس الجهة
+     ======================================================= */
+
+  .aid-details-card {
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 23px 18px;
+
+    border-radius: 17px;
+
+    text-align: center;
+  }
+
+  .aid-details-card::before {
+    height: 3px;
+  }
+
+  .aid-details-logo-wrapper {
+    width: 92px;
+    height: 92px;
+
+    flex-basis: 92px;
+
+    border-radius: 15px;
+  }
+
+  .aid-details-content {
+    width: 100%;
+  }
+
+  .aid-details-content h1 {
+    margin-top: 9px;
+
+    font-size: 22px;
+    line-height: 1.45;
+  }
+
+  .aid-details-content p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+
+  /* =======================================================
+     الأقسام
+     ======================================================= */
+
+  .aid-news-section,
+  .aid-services-section,
+  .aid-contact-section,
+  .aid-official-section {
+    margin-top: 30px;
+  }
+
+  .aid-section-heading h2 {
+    font-size: 19px;
+  }
+
+
+  /* =======================================================
+     الأخبار
+     ======================================================= */
+
+  .aid-news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aid-news-image {
+    height: 170px;
+  }
+
+
+  /* =======================================================
+     الخدمة
+     ======================================================= */
+
+  .aid-service-box {
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding: 19px 17px;
+
+    border-radius: 15px;
+  }
+
+  .aid-official-button {
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     التواصل
+     ======================================================= */
+
+  .aid-contact-card {
+    grid-template-columns: 1fr;
+
+    padding: 14px;
+  }
+
+
+  /* =======================================================
+     الموقع الرسمي
+     ======================================================= */
+
+  .aid-official-card {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 13px;
+
+    padding: 17px;
+
+    border-radius: 14px;
+  }
+
+  .aid-website-button {
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+
+
+  /* =======================================================
+     Sidebar
+     ======================================================= */
+
+  .sidebar-ad {
+    min-height: 120px;
+  }
+
+  .sidebar-bottom-ad {
+    min-height: 100px;
+  }
+
+  .sidebar-card {
+    padding: 18px;
+  }
+
+  .share-buttons {
+    grid-template-columns:
+      1fr 1fr 1fr;
+  }
+
+  .share-button.telegram {
+    grid-column: auto;
+  }
+}
+
+
+/* =========================================================
+   هاتف صغير
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .aid-details-page {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .aid-details-content h1 {
+    font-size: 20px;
+  }
+
+  .aid-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .share-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .share-button.telegram {
+    grid-column: auto;
+  }
+}
