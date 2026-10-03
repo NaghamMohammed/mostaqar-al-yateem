@@ -439,5 +439,26 @@ export const organizations = [
       whatsapp: 'https://wa.me/972562151577',
       email: 'Feedback.jwb@crs.org'
     }
+  },
+  {
+  id: 'alfares-alshahm',
+  slug: 'alfares-alshahm',
+  name: 'جمعية الفارس الشهم',
+  sections: ['aids'],
+  serviceType: 'مساعدات إنسانية',
+  status: 'منصة المساعدات متاحة',
+  logo: '/images/logos/fares.jpg',
+  description:
+    'منصة جمعية الفارس الشهم لتقديم المساعدات والخدمات الإنسانية.',
+  registrationUrl: 'https://aid.alfaresalshahm.com/',
+  website: 'https://aid.alfaresalshahm.com/',
+  eligibility: [],
+  requirements: [],
+  notes: '',
+  contact: {
+    phone: '',
+    whatsapp: '',
+    email: ''
   }
+},
 ]

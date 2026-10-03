@@ -483,13 +483,13 @@ function JobsNotice() {
           يركز المستقر بشكل أساسي على تسهيل الوصول إلى
           المساعدات وبرامج تسجيل ورعاية الأيتام.
           وللاطلاع على فرص العمل المتاحة، يمكنك زيارة
-          موقع Jobs.ps والبحث عن الوظيفة المناسبة لك.
+          موقع Beegaza.com والبحث عن الوظيفة المناسبة لك.
         </p>
 
       </div>
 
       <a
-        href="https://www.jobs.ps/"
+       href="https://www.beegaza.com/"
         target="_blank"
         rel="noopener noreferrer"
         className="jobs-notice-button"
@@ -671,7 +671,7 @@ function Home() {
 
           <ScrollReveal direction="left" delay={200}>
             <a
-              href="https://www.jobs.ps/"
+              href="https://www.beegaza.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="service-card service-card-jobs"
@@ -690,7 +690,7 @@ function Home() {
                 <p>
                   فرصة عمل قد تكون بداية لاستقرار أفضل.
                   يمكنك الاطلاع على الوظائف المتاحة عبر
-                  موقع Jobs.ps.
+                  موقع Beegaza.com.
                 </p>
 
                 <span className="card-link">

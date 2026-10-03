@@ -27,9 +27,9 @@ function UsefulServices({ currentSection }) {
       icon: '💼',
       title: 'وظائف وفرص عمل',
       description:
-        'يمكنك تصفح الوظائف وفرص العمل المتاحة عبر موقع Jobs.ps.',
+        'يمكنك تصفح الوظائف وفرص العمل المتاحة عبر موقع beegaza.com.',
       type: 'external',
-      link: 'https://www.jobs.ps/',
+      link: 'https://www.beegaza.com/',
     },
   ]
 
@@ -79,11 +79,12 @@ function UsefulServices({ currentSection }) {
                     ? 'زيارة الموقع'
                     : 'استكشف الخدمة'}
 
-                  <span>
+                  {/* <span>
                     {service.type === 'external'
                       ? '↗'
                       : '←'}
-                  </span>
+                  </span> */}
+                   <span>←</span>
                 </span>
 
               </div>

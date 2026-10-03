@@ -178,7 +178,7 @@ function Header() {
             ================================================= */}
 
         <a
-          href="https://www.jobs.ps/"
+          href="https://www.beegaza.com/"
           target="_blank"
           rel="noopener noreferrer"
           className="jobs-nav-link"
