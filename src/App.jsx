@@ -1,4 +1,4 @@
-// import './App.css'
+// import './App.css'لقلثقل
 import './styles/global.css'
 import './styles/scroll-reveal.css'
 
